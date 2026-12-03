@@ -159,25 +159,50 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 .nb { position: relative; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 14px; }
 .stickers { display: flex; gap: 10px; flex-wrap: wrap; padding-left: 6px; }
-.nb-card { background: var(--paper); border: 2px solid var(--ink); border-radius: 24px; box-shadow: 0 6px 0 var(--ink); overflow: hidden; }
-.nb-bar { display: flex; align-items: center; gap: 8px; padding: 10px 16px; border-bottom: 2px solid var(--ink); background: var(--sky-soft); font-size: .82rem; color: var(--muted); }
-.nb-bar i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--ink); }
-.nb-bar i:nth-child(1) { background: var(--coral); } .nb-bar i:nth-child(2) { background: var(--saffron); } .nb-bar i:nth-child(3) { background: var(--mint); }
-.nb-bar span { margin-left: 6px; }
-.cell { padding: 14px 18px 16px; display: grid; gap: 10px; }
-.cell + .cell { border-top: 1.5px dashed #C9D2F0; }
-.code { font-size: .84rem; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.code em { font-style: normal; color: var(--muted); margin-right: 8px; }
-.code .k { color: var(--indigo); font-weight: 600; } .code .s { color: #B4582A; }
-.out { display: grid; gap: 7px; }
-.row { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) 4.2em; align-items: center; gap: 10px; font-size: .86rem; }
-.row > span:first-child { color: var(--muted); }
-.row > b { font-family: var(--f-mono); font-size: .84rem; text-align: right; font-variant-numeric: tabular-nums; }
-.track { height: 14px; border-radius: 999px; background: #EEF1FB; overflow: hidden; }
-.fill { height: 100%; border-radius: 999px; width: var(--w); transform-origin: left; animation: grow .9s var(--ease-out) both; animation-delay: var(--d, 0s); }
-@keyframes grow { from { transform: scaleX(0); } }
-@media (prefers-reduced-motion: reduce) { .fill { animation: none; } }
-.note { font-size: .82rem; color: var(--muted); }
+/* Jogos com dados no topo */
+.game { display: flex; flex-direction: column; }
+.game-card { position: relative; z-index: 1; background: var(--paper); border: 2px solid var(--ink); border-radius: 24px; box-shadow: 0 4px 0 var(--ink); overflow: hidden; }
+.game-stage { position: relative; aspect-ratio: 4 / 3; }
+.game-stage > svg, .game-stage > canvas { display: block; width: 100%; height: 100%; }
+.game-stage > canvas { cursor: pointer; touch-action: manipulation; }
+.game-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; min-height: 58px; padding: 10px 12px 10px 16px; border-top: 2px solid var(--ink); background: var(--sky-soft); }
+.game-status { color: var(--muted); font-size: .78rem; }
+.game-status b { color: var(--ink); }
+.game-ctrls { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto; }
+.game-btn { font: 600 .85rem var(--f-body); padding: 6px 12px; border-radius: 999px; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); cursor: pointer; box-shadow: 0 2px 0 var(--ink); transition: transform 160ms var(--ease-out), background-color 150ms ease; }
+.game-btn:active { transform: scale(.97); }
+.game-btn.go { background: var(--saffron); }
+.game-btn[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.game-btn:disabled { opacity: .45; cursor: default; }
+@media (hover: hover) and (pointer: fine) { .game-btn:not([aria-pressed="true"]):not(:disabled):hover { background: var(--saffron-soft); } .game-btn.go:hover { background: #FFC85A; } }
+.game-range { display: flex; align-items: center; gap: 6px; font-size: .8rem; color: var(--muted); }
+.game-range input { width: 86px; accent-color: var(--indigo); }
+.game-more { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin: 0 12px; padding: 12px 12px 10px; border: 2px solid var(--ink); border-top: 0; border-radius: 0 0 20px 20px; background: var(--saffron-soft); box-shadow: 0 5px 0 var(--ink); }
+.game-more-t { font-family: var(--f-display); font-weight: 800; font-size: .85rem; }
+.game-more-b { display: flex; gap: 6px; }
+.game-more .game-btn { font-size: .78rem; padding: 4px 10px; white-space: nowrap; }
+@media (max-width: 520px) { .game-more-b { flex-wrap: wrap; } }
+.game-cap { font-size: .9rem; color: var(--muted); padding: 12px 6px 0; }
+.dg { position: absolute; inset: 0; display: flex; gap: 14px; padding: 14px; }
+.dg-pad { flex-shrink: 0; height: 100%; aspect-ratio: 1; border: 2px dashed #C9D2F0; border-radius: 16px; background: #FFFFFF; cursor: crosshair; touch-action: none; }
+.dg-side { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; gap: 10px; }
+.dg-see { display: flex; align-items: center; gap: 8px; font-size: .75rem; color: var(--muted); line-height: 1.25; }
+.dg-see canvas { flex-shrink: 0; width: 44px; height: 44px; image-rendering: pixelated; border: 1.5px solid var(--ink); border-radius: 6px; background: #FFFFFF; }
+.dg-bars { display: grid; gap: 3px; }
+.dg-row { display: grid; grid-template-columns: 1em minmax(0, 1fr) 2.8em; align-items: center; gap: 6px; font: 500 .74rem var(--f-mono); color: var(--muted); }
+.dg-row i { display: block; height: 9px; border-radius: 999px; background: #EEF1FB; overflow: hidden; }
+.dg-row s { display: block; height: 100%; width: 0; background: var(--sky); transition: width 200ms var(--ease-out); }
+.dg-row b { text-align: right; font-weight: 500; }
+.dg-row.top { color: var(--ink); font-weight: 700; }
+.dg-row.top s { background: var(--saffron); }
+.dg-row.top b { font-weight: 700; }
+@media (max-width: 520px) { .game-stage.dg-mode { aspect-ratio: auto; } .dg { position: static; flex-direction: column; } .dg-pad { width: 100%; height: auto; } }
+.rc-lane { cursor: pointer; }
+.rc-run { transition: transform 300ms var(--ease-out); }
+.cn-face { transform-box: fill-box; transform-origin: center; }
+.cn-face.flip { animation: cn-flip 260ms var(--ease-out); }
+@keyframes cn-flip { 0% { transform: scaleX(1); } 50% { transform: scaleX(.05); } 100% { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .rc-run, .dg-row s { transition: none; } .cn-face.flip { animation: none; } }
 .sticker { font-family: var(--f-display); font-weight: 700; font-size: .95rem; padding: 6px 14px; border: 2px solid var(--ink); border-radius: 999px; box-shadow: 0 3px 0 var(--ink); }
 .sticker.s1 { background: var(--coral); transform: rotate(-5deg); }
 .sticker.s2 { background: var(--mint); transform: rotate(3deg); }
@@ -376,30 +401,14 @@ footer .wrap { padding-block: 0 32px; display: flex; justify-content: space-betw
       </div>
       <figure class="nb">
         <div class="stickers" aria-hidden="true"><span class="sticker s1">Python</span><span class="sticker s2">Machine learning</span><span class="sticker s3">Estatística</span></div>
-        <div class="nb-card">
-          <div class="nb-bar mono" aria-hidden="true"><i></i><i></i><i></i><span>resultados.ipynb</span></div>
-          <div class="cell">
-            <div class="code mono"><em>[1]</em>aprendiz.<span class="k">taxa_derrota</span>(partidas=<span class="s">"1–5 vs ~20"</span>)</div>
-            <div class="out">
-              <div class="row"><span>no começo</span><div class="track"><div class="fill" style="--w:79%;background:var(--coral)"></div></div><b>79%</b></div>
-              <div class="row"><span>depois de treinar</span><div class="track"><div class="fill" style="--w:19%;background:var(--mint);--d:.15s"></div></div><b>19%</b></div>
-            </div>
+        <div class="game">
+          <div class="game-card">
+            <div class="game-stage"></div>
+            <div class="game-foot"><span class="game-status mono" aria-live="polite"></span><div class="game-ctrls"></div></div>
           </div>
-          <div class="cell">
-            <div class="code mono"><em>[2]</em>rota.<span class="k">erro_medio</span>(<span class="s">"diesel R$/L"</span>)</div>
-            <div class="out">
-              <div class="row"><span>modelo ingênuo</span><div class="track"><div class="fill" style="--w:94%;background:var(--sky);--d:.3s"></div></div><b>0,149</b></div>
-              <div class="row"><span>meu modelo</span><div class="track"><div class="fill" style="--w:92%;background:var(--indigo);--d:.45s"></div></div><b>0,146</b></div>
-            </div>
-            <p class="note">Ganho pequeno e honesto: bater o ingênuo em diesel já é difícil.</p>
-          </div>
-          <div class="cell">
-            <div class="code mono"><em>[3]</em>oraculo.<span class="k">avaliar_extracao</span>(<span class="s">"SRD D&amp;D 5e"</span>)</div>
-            <div class="out">
-              <div class="row"><span>nota</span><div class="track"><div class="fill" style="--w:86%;background:var(--saffron);--d:.6s"></div></div><b>0,86</b></div>
-            </div>
-          </div>
+          <div class="game-more"><span class="game-more-t">Outros jogos</span><div class="game-more-b"></div></div>
         </div>
+        <figcaption class="game-cap"></figcaption>
       </figure>
     </div>
     <div class="stats">
@@ -708,7 +717,7 @@ footer .wrap { padding-block: 0 32px; display: flex; justify-content: space-betw
 
 // Idioma: português é o original; o inglês troca o conteúdo de cada elemento pelo par do dicionário.
 (function () {
-  const T = new Map([["Projetos", "Projects"], ["Sobre", "About"], ["Trajetória", "Experience"], ["Formação", "Education"], ["Contato", "Contact"], ["<span class=\"av\">PO</span>Oi! Sou cientista de dados", "<span class=\"av\">PO</span>Hi! I'm a data scientist"], ["Transformo <span class=\"mark y\">dados</span> em <span class=\"mark m\">decisão</span>.", "I turn <span class=\"mark y\">data</span> into <span class=\"mark m\">decisions</span>."], ["Sou <strong>Pedro Henrique Ostroski</strong>. Uso estatística, previsão e machine learning para responder perguntas de fábrica, estrada e mercado, do notebook até a produção.", "I'm <strong>Pedro Henrique Ostroski</strong>. I use statistics, forecasting and machine learning to answer questions from the factory floor, the road and the market, from notebook to production."], ["Ver projetos", "See projects"], ["Estatística", "Statistics"], ["no começo", "at the start"], ["depois de treinar", "after training"], ["modelo ingênuo", "naive model"], ["meu modelo", "my model"], ["Ganho pequeno e honesto: bater o ingênuo em diesel já é difícil.", "A small, honest gain: beating the naive model on diesel is hard."], ["nota", "score"], ["0,149", "0.149"], ["0,146", "0.146"], ["0,86", "0.86"], ["anos com dados", "years with data"], ["projetos abertos", "open-source projects"], ["certificações", "certifications"], ["seguidores", "followers"], ["5.461", "5,461"], ["Doze projetos com código aberto. Estes três têm resultados medidos, inclusive quando o primeiro modelo perdeu.", "Twelve open-source projects. These three have measured results, including when the first model lost."], ["Lê um livro de RPG em PDF, descobre o sistema, extrai as regras com um LLM e gera fichas válidas. Depois aponta as fraquezas do grupo e os encontros desequilibrados.", "Reads a tabletop RPG rulebook in PDF, detects the system, extracts the rules with an LLM and generates valid character sheets. Then it points out the party's weaknesses and unbalanced encounters."], ["nota da extração automática no SRD do D&amp;D 5e", "automatic extraction score on the D&amp;D 5e SRD"], ["Abrir o site ↗", "Open the site ↗"], ["Código", "Code"], ["Ver código ↗", "See code ↗"], ["Código ↗", "Code ↗"], ["previsão · otimização · MLOps", "forecasting · optimization · MLOps"], ["Calcula o custo de uma viagem de caminhão, escolhe onde abastecer com otimização exata e prevê o preço do diesel toda semana, em produção no Databricks.", "Calculates the cost of a truck trip, picks where to refuel with exact optimization and forecasts the diesel price every week, in production on Databricks."], ["R$ 0,146/L", "R$ 0.146/L"], ["erro médio, contra R$ 0,149 do modelo ingênuo", "mean error, against R$ 0.149 for the naive model"], ["aprendizado por reforço · Pyodide", "reinforcement learning · Pyodide"], ["Jogo da velha contra uma IA que começa sem saber nada, aprende a cada partida e explica o que está pensando. Ela sobe de nível conforme acerta lances perfeitos.", "Tic-tac-toe against an AI that starts knowing nothing, learns from every game and explains what it is thinking. It levels up as it finds perfect moves."], ["derrotas da IA nas 5 primeiras partidas e perto da 20ª", "AI losses in the first 5 games and around the 20th"], ["Jogar ↗", "Play ↗"], ["MLOps na pós da FIAP", "MLOps in the FIAP postgraduate program"], ["Os Tech Challenges de Machine Learning Engineering: um modelo por fase, cada vez mais perto de produção. Todos feitos em equipe.", "The Machine Learning Engineering Tech Challenges: one model per phase, each one closer to production. All built as a team."], ["Previsão de churn com rede neural", "Churn prediction with a neural network"], ["Pipeline de ponta a ponta para uma operadora de telecom: MLP em PyTorch contra baselines do Scikit-learn, experimentos no MLflow e API em FastAPI na nuvem. Recall de 0,832.", "End-to-end pipeline for a telecom operator: a PyTorch MLP against Scikit-learn baselines, experiments in MLflow and a FastAPI service in the cloud. Recall of 0.832."], ["Propensão de compra em e-commerce", "E-commerce purchase propensity"], ["Classificador que prevê compra pelo comportamento de navegação, com dados versionados no DVC, experimentos no MLflow e tudo em Docker. PR-AUC de 0,684, 4,4x acima da linha de base.", "A classifier that predicts purchases from browsing behavior, with data versioned in DVC, experiments in MLflow and everything in Docker. PR-AUC of 0.684, 4.4x above the baseline."], ["Triagem de laudos médicos", "Medical report triage"], ["NLP que classifica a urgência de laudos, com API em FastAPI, CI/CD, retreino orquestrado no Airflow, monitoramento no Grafana e latência menor com ONNX. Recall de 0,858 nos urgentes.", "NLP that classifies how urgent a medical report is, with a FastAPI service, CI/CD, retraining orchestrated in Airflow, monitoring in Grafana and lower latency with ONNX. Recall of 0.858 on urgent cases."], ["Drift em credit scoring", "Drift in credit scoring"], ["Sustentação de um modelo de crédito: contratos de dados no Pandera, detecção de drift com PSI e KS no Evidently, alertas no MLflow e governança pela LGPD.", "Keeping a credit model healthy: data contracts in Pandera, drift detection with PSI and KS in Evidently, alerts in MLflow and governance under Brazil's LGPD privacy law."], ["Estudos e análises", "Studies and analyses"], ["Onde pratiquei os fundamentos, de algoritmos clássicos a dados de verdade da indústria.", "Where I practiced the fundamentals, from classic algorithms to real industry data."], ["Portfólio de malhas por clusterização", "Textile portfolio clustering"], ["K-Means com Elbow, Silhouette e PCA para agrupar produtos por atributos técnicos e produtivos e apoiar decisões de portfólio.", "K-Means with Elbow, Silhouette and PCA to group products by technical and production attributes and support portfolio decisions."], ["Previsão de vendas por regressão linear", "Sales forecasting with linear regression"], ["Quanto vende cada real investido: regressão linear com Scikit-learn, NumPy e Pandas.", "How much each real invested sells: linear regression with Scikit-learn, NumPy and Pandas."], ["Classificação com KNN", "Classification with KNN"], ["O algoritmo de K-vizinhos mais próximos aplicado com Scikit-learn.", "The k-nearest neighbors algorithm applied with Scikit-learn."], ["Busca em grafos", "Graph search"], ["Busca em largura e em profundidade escritas do zero, só com a biblioteca padrão do Python.", "Breadth-first and depth-first search written from scratch, using only the Python standard library."], ["Limpeza da base pública de combustíveis", "Cleaning Brazil's public fuel price data"], ["Tratamento e análise dos dados abertos de preços de combustíveis com Pandas.", "Cleaning and analyzing open fuel price data with Pandas."], ["Regressão", "Regression"], ["Algoritmos", "Algorithms"], ["Dados abertos", "Open data"], ["Sobre mim", "About me"], ["Gosto de resolver problemas de verdade com dados. Para mim, um modelo só vale quando gera impacto e uma melhoria que dá para medir.", "I like solving real problems with data. To me, a model is only worth it when it creates impact and an improvement you can measure."], ["É isso que me move: entender o problema, encontrar a resposta nos dados e acompanhar até ela virar resultado. Hoje faço isso na indústria e na logística, com previsão de demanda, estudos estatísticos e automações que ligam engenharia, comercial e marketing à mesma base. Também participo do planejamento estratégico.", "That is what drives me: understanding the problem, finding the answer in the data and following it until it becomes a result. Today I do this in manufacturing and logistics, with demand forecasting, statistical studies and automations that connect engineering, sales and marketing to the same data. I also take part in strategic planning."], ["Quero estar em projetos grandes, em que os dados mudam a forma como a empresa decide. Para isso, me especializei no MBA em Data Science e Analytics da USP/Esalq e curso a pós em Machine Learning Engineering na FIAP. Nos meus projetos, levo os modelos até a produção, com testes, monitoramento e decisões documentadas.", "I want to be part of large projects, where data changes how a company makes decisions. To get there, I earned an MBA in Data Science and Analytics from USP/Esalq and I'm taking a postgraduate program in Machine Learning Engineering at FIAP. In my projects, I take models all the way to production, with tests, monitoring and documented decisions."], ["Onde já apliquei dados", "Where I've applied data"], ["Indústria têxtil", "Textile industry"], ["Logística", "Logistics"], ["Varejo", "Retail"], ["Finanças", "Finance"], ["Engenharia", "Engineering"], ["O que mais faço", "What I do most"], ["Previsão de demanda", "Demand forecasting"], ["Modelos preditivos", "Predictive models"], ["Estudos estatísticos", "Statistical studies"], ["Cultura data-driven", "Data-driven culture"], ["Inteligência de mercado", "Market intelligence"], ["Como eu trabalho", "How I work"], ["Entender o problema", "Understand the problem"], ["Antes do modelo, a pergunta certa, feita com quem vai usar a resposta.", "Before the model, the right question, asked with the people who will use the answer."], ["Achar a resposta nos dados", "Find the answer in the data"], ["Estatística, previsão ou machine learning: o que o problema pedir.", "Statistics, forecasting or machine learning: whatever the problem calls for."], ["Levar até a produção", "Take it to production"], ["Com testes, monitoramento e decisões documentadas.", "With tests, monitoring and documented decisions."], ["Medir o resultado", "Measure the result"], ["Se a melhoria não aparece no número, o trabalho ainda não acabou.", "If the improvement doesn't show up in the numbers, the work isn't done yet."], ["Por onde passei", "Where I've worked"], ["Quatro anos levando dados para indústria, logística, varejo e software.", "Four years bringing data to manufacturing, logistics, retail and software."], ["2024 — hoje", "2024 — now"], ["2023 — hoje", "2023 — now"], ["atual", "current"], ["Estatística, previsão e automações em Python e Power BI para engenharia, comercial e marketing. Participação no planejamento estratégico.", "Statistics, forecasting and automations in Python and Power BI for engineering, sales and marketing. Part of the strategic planning."], ["Dados e estratégia junto à diretoria: tendências, riscos, indicadores e cultura orientada por dados.", "Data and strategy alongside the board: trends, risks, indicators and a data-driven culture."], ["Análises de qualidade sobre SQL Server, MySQL e Oracle, ambientes de teste e tratamento de dados sensíveis.", "Quality analyses on SQL Server, MySQL and Oracle, test environments and handling of sensitive data."], ["Consultas SQL e KPIs diários para a diretoria. Foi aqui que tudo começou, num estágio de indicadores.", "SQL queries and daily KPIs for the board. This is where it all started, in a KPI internship."], ["Do primeiro código em Java até machine learning em produção.", "From my first Java code to machine learning in production."], ["em curso", "in progress"], ["especialista", "specialist"], ["tecnólogo", "technologist"], ["técnico", "technical"], ["Pós em Machine Learning Engineering", "Postgraduate in Machine Learning Engineering"], ["MBA em Data Science e Analytics", "MBA in Data Science and Analytics"], ["Banco de Dados: Data Science, Big Data &amp; BI", "Databases: Data Science, Big Data &amp; BI"], ["Programação de Computadores", "Computer Programming"], ["Cursos e certificações", "Courses and certifications"], ["Todos", "All"], ["IA", "AI"], ["Dados", "Data"], ["Setor público", "Public sector"], ["mai 2025", "May 2025"], ["out 2024", "Oct 2024"], ["nov 2026", "Nov 2026"], ["jul 2025", "Jul 2025"], ["jul 2024", "Jul 2024"], ["jul 2023", "Jul 2023"], ["Destaques do LinkedIn", "LinkedIn highlights"], ["O que acontece fora das planilhas: eventos do setor têxtil, estratégia e o fim do MBA.", "What happens outside the spreadsheets: textile industry events, strategy and finishing the MBA. Posts are in Portuguese."], ["Conquista", "Milestone"], ["O título de especialista não era algo que eu esperava conquistar, muito menos tão cedo.", "The specialist title was not something I expected to earn, much less this soon."], ["A conclusão do MBA em Data Science e Analytics, com agradecimento ao orientador e ao gestor que acompanhou o trabalho do primeiro ao último dia.", "Finishing the MBA in Data Science and Analytics, thanking my advisor and the manager who followed the work from the first day to the last."], ["♥ 83 · 25 comentários", "♥ 83 · 25 comments"], ["Parceria", "Partnership"], ["Visita do P&amp;D da PUMA", "Visit from PUMA R&amp;D"], ["Trocas estratégicas sobre soluções têxteis de alta performance.", "Strategic conversations about high-performance textile solutions."], ["Feira", "Trade show"], ["No estande da Diklatex com a LIVE!, ouvindo o mercado e voltando com o caderno cheio.", "At the Diklatex booth with LIVE!, listening to the market and coming back with a full notebook."], ["Comunicação", "Communication"], ["O planejamento ganhando voz", "The plan finding its voice"], ["Ver o plano estratégico virar cultura e engajamento.", "Watching the strategic plan turn into culture and engagement."], ["Imersão", "Immersion"], ["Previsão de demanda com SCMC", "Demand forecasting with SCMC"], ["Troca com PCP, comercial e marketing sobre forecast na cadeia têxtil, com a Duas Rodas.", "A session with production planning, sales and marketing on forecasting in the textile chain, with Duas Rodas."], ["Estratégia", "Strategy"], ["Planejamento estratégico", "Strategic planning"], ["Convidado ao PE da Diklatex, com análises que simplificam escolhas.", "Invited to Diklatex's strategic planning, with analyses that make choices simpler."], ["Ler as publicações completas no LinkedIn ↗", "Read the full posts on LinkedIn ↗"], ["Caixa de ferramentas", "Toolbox"], ["Linguagens", "Languages"], ["Modelagem", "Modeling"], ["Séries temporais", "Time series"], ["Reforço", "Reinforcement learning"], ["Plataformas", "Platforms"], ["Bancos", "Databases"], ["Tem uma pergunta que os dados podem responder?", "Got a question data can answer?"], ["Conversar no LinkedIn ↗", "Talk on LinkedIn ↗"], ["ciência de dados · machine learning", "data science · machine learning"]]);
+  const T = new Map([["Projetos", "Projects"], ["Sobre", "About"], ["Trajetória", "Experience"], ["Formação", "Education"], ["Contato", "Contact"], ["<span class=\"av\">PO</span>Oi! Sou cientista de dados", "<span class=\"av\">PO</span>Hi! I'm a data scientist"], ["Transformo <span class=\"mark y\">dados</span> em <span class=\"mark m\">decisão</span>.", "I turn <span class=\"mark y\">data</span> into <span class=\"mark m\">decisions</span>."], ["Sou <strong>Pedro Henrique Ostroski</strong>. Uso estatística, previsão e machine learning para responder perguntas de fábrica, estrada e mercado, do notebook até a produção.", "I'm <strong>Pedro Henrique Ostroski</strong>. I use statistics, forecasting and machine learning to answer questions from the factory floor, the road and the market, from notebook to production."], ["Ver projetos", "See projects"], ["Outros jogos", "Other games"], ["Estatística", "Statistics"], ["no começo", "at the start"], ["depois de treinar", "after training"], ["modelo ingênuo", "naive model"], ["meu modelo", "my model"], ["Ganho pequeno e honesto: bater o ingênuo em diesel já é difícil.", "A small, honest gain: beating the naive model on diesel is hard."], ["nota", "score"], ["0,149", "0.149"], ["0,146", "0.146"], ["0,86", "0.86"], ["anos com dados", "years with data"], ["projetos abertos", "open-source projects"], ["certificações", "certifications"], ["seguidores", "followers"], ["5.461", "5,461"], ["Doze projetos com código aberto. Estes três têm resultados medidos, inclusive quando o primeiro modelo perdeu.", "Twelve open-source projects. These three have measured results, including when the first model lost."], ["Lê um livro de RPG em PDF, descobre o sistema, extrai as regras com um LLM e gera fichas válidas. Depois aponta as fraquezas do grupo e os encontros desequilibrados.", "Reads a tabletop RPG rulebook in PDF, detects the system, extracts the rules with an LLM and generates valid character sheets. Then it points out the party's weaknesses and unbalanced encounters."], ["nota da extração automática no SRD do D&amp;D 5e", "automatic extraction score on the D&amp;D 5e SRD"], ["Abrir o site ↗", "Open the site ↗"], ["Código", "Code"], ["Ver código ↗", "See code ↗"], ["Código ↗", "Code ↗"], ["previsão · otimização · MLOps", "forecasting · optimization · MLOps"], ["Calcula o custo de uma viagem de caminhão, escolhe onde abastecer com otimização exata e prevê o preço do diesel toda semana, em produção no Databricks.", "Calculates the cost of a truck trip, picks where to refuel with exact optimization and forecasts the diesel price every week, in production on Databricks."], ["R$ 0,146/L", "R$ 0.146/L"], ["erro médio, contra R$ 0,149 do modelo ingênuo", "mean error, against R$ 0.149 for the naive model"], ["aprendizado por reforço · Pyodide", "reinforcement learning · Pyodide"], ["Jogo da velha contra uma IA que começa sem saber nada, aprende a cada partida e explica o que está pensando. Ela sobe de nível conforme acerta lances perfeitos.", "Tic-tac-toe against an AI that starts knowing nothing, learns from every game and explains what it is thinking. It levels up as it finds perfect moves."], ["derrotas da IA nas 5 primeiras partidas e perto da 20ª", "AI losses in the first 5 games and around the 20th"], ["Jogar ↗", "Play ↗"], ["MLOps na pós da FIAP", "MLOps in the FIAP postgraduate program"], ["Os Tech Challenges de Machine Learning Engineering: um modelo por fase, cada vez mais perto de produção. Todos feitos em equipe.", "The Machine Learning Engineering Tech Challenges: one model per phase, each one closer to production. All built as a team."], ["Previsão de churn com rede neural", "Churn prediction with a neural network"], ["Pipeline de ponta a ponta para uma operadora de telecom: MLP em PyTorch contra baselines do Scikit-learn, experimentos no MLflow e API em FastAPI na nuvem. Recall de 0,832.", "End-to-end pipeline for a telecom operator: a PyTorch MLP against Scikit-learn baselines, experiments in MLflow and a FastAPI service in the cloud. Recall of 0.832."], ["Propensão de compra em e-commerce", "E-commerce purchase propensity"], ["Classificador que prevê compra pelo comportamento de navegação, com dados versionados no DVC, experimentos no MLflow e tudo em Docker. PR-AUC de 0,684, 4,4x acima da linha de base.", "A classifier that predicts purchases from browsing behavior, with data versioned in DVC, experiments in MLflow and everything in Docker. PR-AUC of 0.684, 4.4x above the baseline."], ["Triagem de laudos médicos", "Medical report triage"], ["NLP que classifica a urgência de laudos, com API em FastAPI, CI/CD, retreino orquestrado no Airflow, monitoramento no Grafana e latência menor com ONNX. Recall de 0,858 nos urgentes.", "NLP that classifies how urgent a medical report is, with a FastAPI service, CI/CD, retraining orchestrated in Airflow, monitoring in Grafana and lower latency with ONNX. Recall of 0.858 on urgent cases."], ["Drift em credit scoring", "Drift in credit scoring"], ["Sustentação de um modelo de crédito: contratos de dados no Pandera, detecção de drift com PSI e KS no Evidently, alertas no MLflow e governança pela LGPD.", "Keeping a credit model healthy: data contracts in Pandera, drift detection with PSI and KS in Evidently, alerts in MLflow and governance under Brazil's LGPD privacy law."], ["Estudos e análises", "Studies and analyses"], ["Onde pratiquei os fundamentos, de algoritmos clássicos a dados de verdade da indústria.", "Where I practiced the fundamentals, from classic algorithms to real industry data."], ["Portfólio de malhas por clusterização", "Textile portfolio clustering"], ["K-Means com Elbow, Silhouette e PCA para agrupar produtos por atributos técnicos e produtivos e apoiar decisões de portfólio.", "K-Means with Elbow, Silhouette and PCA to group products by technical and production attributes and support portfolio decisions."], ["Previsão de vendas por regressão linear", "Sales forecasting with linear regression"], ["Quanto vende cada real investido: regressão linear com Scikit-learn, NumPy e Pandas.", "How much each real invested sells: linear regression with Scikit-learn, NumPy and Pandas."], ["Classificação com KNN", "Classification with KNN"], ["O algoritmo de K-vizinhos mais próximos aplicado com Scikit-learn.", "The k-nearest neighbors algorithm applied with Scikit-learn."], ["Busca em grafos", "Graph search"], ["Busca em largura e em profundidade escritas do zero, só com a biblioteca padrão do Python.", "Breadth-first and depth-first search written from scratch, using only the Python standard library."], ["Limpeza da base pública de combustíveis", "Cleaning Brazil's public fuel price data"], ["Tratamento e análise dos dados abertos de preços de combustíveis com Pandas.", "Cleaning and analyzing open fuel price data with Pandas."], ["Regressão", "Regression"], ["Algoritmos", "Algorithms"], ["Dados abertos", "Open data"], ["Sobre mim", "About me"], ["Gosto de resolver problemas de verdade com dados. Para mim, um modelo só vale quando gera impacto e uma melhoria que dá para medir.", "I like solving real problems with data. To me, a model is only worth it when it creates impact and an improvement you can measure."], ["É isso que me move: entender o problema, encontrar a resposta nos dados e acompanhar até ela virar resultado. Hoje faço isso na indústria e na logística, com previsão de demanda, estudos estatísticos e automações que ligam engenharia, comercial e marketing à mesma base. Também participo do planejamento estratégico.", "That is what drives me: understanding the problem, finding the answer in the data and following it until it becomes a result. Today I do this in manufacturing and logistics, with demand forecasting, statistical studies and automations that connect engineering, sales and marketing to the same data. I also take part in strategic planning."], ["Quero estar em projetos grandes, em que os dados mudam a forma como a empresa decide. Para isso, me especializei no MBA em Data Science e Analytics da USP/Esalq e curso a pós em Machine Learning Engineering na FIAP. Nos meus projetos, levo os modelos até a produção, com testes, monitoramento e decisões documentadas.", "I want to be part of large projects, where data changes how a company makes decisions. To get there, I earned an MBA in Data Science and Analytics from USP/Esalq and I'm taking a postgraduate program in Machine Learning Engineering at FIAP. In my projects, I take models all the way to production, with tests, monitoring and documented decisions."], ["Onde já apliquei dados", "Where I've applied data"], ["Indústria têxtil", "Textile industry"], ["Logística", "Logistics"], ["Varejo", "Retail"], ["Finanças", "Finance"], ["Engenharia", "Engineering"], ["O que mais faço", "What I do most"], ["Previsão de demanda", "Demand forecasting"], ["Modelos preditivos", "Predictive models"], ["Estudos estatísticos", "Statistical studies"], ["Cultura data-driven", "Data-driven culture"], ["Inteligência de mercado", "Market intelligence"], ["Como eu trabalho", "How I work"], ["Entender o problema", "Understand the problem"], ["Antes do modelo, a pergunta certa, feita com quem vai usar a resposta.", "Before the model, the right question, asked with the people who will use the answer."], ["Achar a resposta nos dados", "Find the answer in the data"], ["Estatística, previsão ou machine learning: o que o problema pedir.", "Statistics, forecasting or machine learning: whatever the problem calls for."], ["Levar até a produção", "Take it to production"], ["Com testes, monitoramento e decisões documentadas.", "With tests, monitoring and documented decisions."], ["Medir o resultado", "Measure the result"], ["Se a melhoria não aparece no número, o trabalho ainda não acabou.", "If the improvement doesn't show up in the numbers, the work isn't done yet."], ["Por onde passei", "Where I've worked"], ["Quatro anos levando dados para indústria, logística, varejo e software.", "Four years bringing data to manufacturing, logistics, retail and software."], ["2024 — hoje", "2024 — now"], ["2023 — hoje", "2023 — now"], ["atual", "current"], ["Estatística, previsão e automações em Python e Power BI para engenharia, comercial e marketing. Participação no planejamento estratégico.", "Statistics, forecasting and automations in Python and Power BI for engineering, sales and marketing. Part of the strategic planning."], ["Dados e estratégia junto à diretoria: tendências, riscos, indicadores e cultura orientada por dados.", "Data and strategy alongside the board: trends, risks, indicators and a data-driven culture."], ["Análises de qualidade sobre SQL Server, MySQL e Oracle, ambientes de teste e tratamento de dados sensíveis.", "Quality analyses on SQL Server, MySQL and Oracle, test environments and handling of sensitive data."], ["Consultas SQL e KPIs diários para a diretoria. Foi aqui que tudo começou, num estágio de indicadores.", "SQL queries and daily KPIs for the board. This is where it all started, in a KPI internship."], ["Do primeiro código em Java até machine learning em produção.", "From my first Java code to machine learning in production."], ["em curso", "in progress"], ["especialista", "specialist"], ["tecnólogo", "technologist"], ["técnico", "technical"], ["Pós em Machine Learning Engineering", "Postgraduate in Machine Learning Engineering"], ["MBA em Data Science e Analytics", "MBA in Data Science and Analytics"], ["Banco de Dados: Data Science, Big Data &amp; BI", "Databases: Data Science, Big Data &amp; BI"], ["Programação de Computadores", "Computer Programming"], ["Cursos e certificações", "Courses and certifications"], ["Todos", "All"], ["IA", "AI"], ["Dados", "Data"], ["Setor público", "Public sector"], ["mai 2025", "May 2025"], ["out 2024", "Oct 2024"], ["nov 2026", "Nov 2026"], ["jul 2025", "Jul 2025"], ["jul 2024", "Jul 2024"], ["jul 2023", "Jul 2023"], ["Destaques do LinkedIn", "LinkedIn highlights"], ["O que acontece fora das planilhas: eventos do setor têxtil, estratégia e o fim do MBA.", "What happens outside the spreadsheets: textile industry events, strategy and finishing the MBA. Posts are in Portuguese."], ["Conquista", "Milestone"], ["O título de especialista não era algo que eu esperava conquistar, muito menos tão cedo.", "The specialist title was not something I expected to earn, much less this soon."], ["A conclusão do MBA em Data Science e Analytics, com agradecimento ao orientador e ao gestor que acompanhou o trabalho do primeiro ao último dia.", "Finishing the MBA in Data Science and Analytics, thanking my advisor and the manager who followed the work from the first day to the last."], ["♥ 83 · 25 comentários", "♥ 83 · 25 comments"], ["Parceria", "Partnership"], ["Visita do P&amp;D da PUMA", "Visit from PUMA R&amp;D"], ["Trocas estratégicas sobre soluções têxteis de alta performance.", "Strategic conversations about high-performance textile solutions."], ["Feira", "Trade show"], ["No estande da Diklatex com a LIVE!, ouvindo o mercado e voltando com o caderno cheio.", "At the Diklatex booth with LIVE!, listening to the market and coming back with a full notebook."], ["Comunicação", "Communication"], ["O planejamento ganhando voz", "The plan finding its voice"], ["Ver o plano estratégico virar cultura e engajamento.", "Watching the strategic plan turn into culture and engagement."], ["Imersão", "Immersion"], ["Previsão de demanda com SCMC", "Demand forecasting with SCMC"], ["Troca com PCP, comercial e marketing sobre forecast na cadeia têxtil, com a Duas Rodas.", "A session with production planning, sales and marketing on forecasting in the textile chain, with Duas Rodas."], ["Estratégia", "Strategy"], ["Planejamento estratégico", "Strategic planning"], ["Convidado ao PE da Diklatex, com análises que simplificam escolhas.", "Invited to Diklatex's strategic planning, with analyses that make choices simpler."], ["Ler as publicações completas no LinkedIn ↗", "Read the full posts on LinkedIn ↗"], ["Caixa de ferramentas", "Toolbox"], ["Linguagens", "Languages"], ["Modelagem", "Modeling"], ["Séries temporais", "Time series"], ["Reforço", "Reinforcement learning"], ["Plataformas", "Platforms"], ["Bancos", "Databases"], ["Tem uma pergunta que os dados podem responder?", "Got a question data can answer?"], ["Conversar no LinkedIn ↗", "Talk on LinkedIn ↗"], ["ciência de dados · machine learning", "data science · machine learning"]]);
   [["Aprovado", "Approved"], ["TCC · MBA em Data Science e Analytics · USP/Esalq · 2026", "Thesis · MBA in Data Science and Analytics · USP/Esalq · 2026"], ["Otimização do portfólio de malhas sintéticas por clusterização não supervisionada", "Optimizing a synthetic knit fabric portfolio with unsupervised clustering"], ["Uma indústria têxtil tinha 239 malhas e nenhum critério objetivo para dizer quais eram parecidas, quais se sobrepunham e onde faltava produto. Eu deixei os próprios dados técnicos mostrarem como o portfólio se organiza.", "A textile manufacturer had 239 knit fabrics and no objective way to tell which ones were alike, which overlapped and where products were missing. I let the technical data itself show how the portfolio is organized."], ["produtos reais", "real products"], ["5 anos", "5 years"], ["de portfólio", "of portfolio"], ["eixos técnicos", "technical axes"], ["grupos escolhidos", "groups chosen"], ["Por que cinco grupos? Teste você.", "Why five groups? Try it yourself."], ["Escolha um k e veja o que cada métrica diz.", "Pick a k and see what each metric says."], ["Inércia (cotovelo)", "Inertia (elbow)"], ["Silhouette", "Silhouette"], ["Dois grupos separam o básico do resto, mas escondem quase tudo o que diferencia os produtos.", "Two groups split the basics from the rest, but hide almost everything that sets products apart."], ["Silhouette alta, mas grupos largos demais para orientar uma decisão de portfólio.", "High silhouette, but groups too broad to guide a portfolio decision."], ["A pior separação do intervalo: perfis técnicos diferentes acabam no mesmo grupo.", "The worst separation in the range: different technical profiles end up in the same group."], ["Escolhido. A inércia para de cair rápido e a silhouette volta ao topo: grupos coesos e fáceis de ler para a gestão.", "Chosen. Inertia stops dropping fast and silhouette is back near the top: cohesive groups that management can read."], ["A silhouette despenca e os grupos começam a se fragmentar.", "Silhouette drops and the groups start to fragment."], ["Mais grupos para um ganho pequeno de inércia, e a leitura gerencial fica mais difícil.", "More groups for a small inertia gain, and the business reading gets harder."], ["Ganho marginal de novo: o portfólio começa a ser sobressegmentado.", "Marginal gain again: the portfolio starts to be over-segmented."], ["A silhouette sobe, mas com muitos grupos pequenos que ninguém consegue gerir.", "Silhouette rises, but with many small groups nobody can manage."], ["A maior silhouette do intervalo, e mesmo assim dez grupos para 239 produtos fragmentam demais. Por isso nenhuma métrica decide sozinha.", "The highest silhouette in the range, and still ten groups for 239 products is too fragmented. That is why no single metric decides."], ["Valores lidos das Figuras 1 e 2 do trabalho.", "Values read from Figures 1 and 2 of the thesis."], ["Orientador", "Advisor"], ["Doutor em Ciência da Informação pela Unesp.", "PhD in Information Science from Unesp."], ["Currículo Lattes ↗", "Lattes CV ↗"], ["O que os cinco grupos revelaram", "What the five groups revealed"], ["Padronizados", "Standardized"], ["Orientados à eficiência produtiva. O grupo mais homogêneo do portfólio.", "Built for production efficiency. The most homogeneous group in the portfolio."], ["Alto desempenho", "High performance"], ["Artigos de desempenho técnico elevado.", "Products with high technical performance."], ["Intermediários", "In-between"], ["Soluções com apelo tecnológico e sustentável, na transição entre grupos.", "Solutions with a technology and sustainability angle, sitting between groups."], ["Nichos", "Niches"], ["Produtos altamente especializados, em que a customização vale mais que o padrão.", "Highly specialized products, where customization matters more than standards."], ["Do sistema da fábrica ao modelo", "From the factory system to the model"], ["Extração", "Extraction"], ["Variáveis", "Features"], ["Tratamento", "Cleaning"], ["Padronização", "Scaling"], ["K-Means", "K-Means"], ["Leitura", "Reading"], ["Os dados mestres de 239 artigos, cinco anos de portfólio, saíram do sistema corporativo em .xlsx e foram para o Python com pandas.", "Master data for 239 products, five years of portfolio, exported from the company system as .xlsx and loaded into Python with pandas."], ["Junto com o time técnico e de produto, defini três eixos que realmente diferenciam uma malha: estrutura física, tecnologias embarcadas e construção e composição.", "Together with the technical and product teams, I defined three axes that really set a fabric apart: physical structure, embedded technologies, and construction and composition."], ["Imputação pela mediana, winsorização em 5% e 95%, multi-hot para produtos com várias tecnologias, one-hot para as demais categorias e corte de colunas com menos de 1% de frequência.", "Median imputation, winsorizing at 5% and 95%, multi-hot for products with several technologies, one-hot for the other categories, and dropping columns below 1% frequency."], ["Z-score em todas as variáveis, para que nenhuma domine o cálculo de distância do K-Means.", "Z-score on every feature, so none of them dominates the K-Means distance."], ["k de 2 a 10, com dez inicializações cada. O cotovelo e a silhouette, lidos juntos, apontaram cinco grupos.", "k from 2 to 10, with ten initializations each. Elbow and silhouette, read together, pointed to five groups."], ["Os centróides voltaram para as unidades reais, como gramatura e largura, e a PCA serviu só para visualizar os grupos, sem entrar no modelo.", "Centroids were mapped back to real units, like weight and width, and PCA was used only to visualize the groups, never as model input."], ["Limitações e melhorias:", "Limitations and improvements:"], ["produtos de concepções diferentes podem ter gramatura e largura parecidas, e o K-Means junta os dois. A próxima versão estratifica o portfólio por tipo de construção antes de agrupar.", "products designed for different purposes can share similar weight and width, and K-Means puts them together. The next version stratifies the portfolio by construction type before clustering."], ["Ver o código ↗", "See the code ↗"]].forEach(([a, b]) => T.set(a, b));
   const els = [];
   document.querySelectorAll('body *').forEach(el => {
@@ -738,6 +747,475 @@ footer .wrap { padding-block: 0 32px; display: flex; justify-content: space-betw
     start = q || saved || ((navigator.language || 'pt').toLowerCase().startsWith('pt') ? 'pt' : 'en');
   } catch (e) {}
   if (start === 'en') set('en');
+})();
+
+// Topo: jogos com dados. A chuva de bolinhas abre sozinha; os outros ficam na caixa "Outros jogos".
+(function () {
+  const stage = document.querySelector('.game-stage');
+  if (!stage) return;
+  const statusEl = document.querySelector('.game-status');
+  const ctrls = document.querySelector('.game-ctrls');
+  const moreB = document.querySelector('.game-more-b');
+  const cap = document.querySelector('.game-cap');
+  const NS = 'http://www.w3.org/2000/svg';
+  const INK = '#141A46', MUTED = '#4D5585';
+  const PAL = ['#F2705E', '#F7B538', '#4CC9A4', '#8CC3FF', '#2D3FA8'];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const en = () => document.documentElement.lang === 'en';
+  const tr = (pt, e) => (en() ? e : pt);
+  const fmt = (n, d = 0) => n.toLocaleString(en() ? 'en-US' : 'pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const pct = v => fmt(v * 100) + '%';
+  const gauss = () => { let u = 0, v = 0; while (!u) u = Math.random(); while (!v) v = Math.random(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+  const status = html => { statusEl.innerHTML = html; };
+  const setCtrls = (...nodes) => ctrls.replaceChildren(...nodes);
+  function btn(label, onClick, cls) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'game-btn' + (cls ? ' ' + cls : ''); b.textContent = label;
+    b.addEventListener('click', onClick);
+    return b;
+  }
+  function makeCanvas(w, h) {
+    const c = document.createElement('canvas'), r = Math.min(4, Math.max(2, (window.devicePixelRatio || 1) * 1.5));
+    c.width = Math.round(w * r); c.height = Math.round(h * r);
+    const x = c.getContext('2d'); x.scale(r, r);
+    return [c, x];
+  }
+  function makeSvg() {
+    const s = document.createElementNS(NS, 'svg');
+    s.setAttribute('viewBox', '0 0 400 300');
+    return s;
+  }
+
+  // 1. Chuva de bolinhas: cada bolinha vai para a esquerda ou para a direita em cada pino.
+  const galton = {
+    name: ['Chuva de bolinhas', 'Ball rain'],
+    cap: ['Cada bolinha vai para a esquerda ou para a direita ao acaso em cada pino, e juntas elas desenham a curva normal. Clique no quadro para soltar mais.', 'Each ball goes left or right at random on every peg, and together they draw the normal curve. Click the board to drop more.']
+  };
+  (function (G) {
+    const R = 12, DX = 28, X0 = 200, TOP = 4, Y0 = 30, DY = 11, BASE = 272, CELL = 7, PER = 4, MAX = 260, RAD = 3.2;
+    const LAST = Y0 + (R - 1) * DY, BIN_TOP = LAST + 18, LEFT = X0 - (R / 2 + 0.5) * DX, RIGHT = X0 + (R / 2 + 0.5) * DX;
+    const C = [1]; for (let i = 1; i <= R; i++) C.push(C[i - 1] * (R - i + 1) / i);
+    // Cor de cada caixa: degradê da paleta do site, de coral a índigo, espalhado pela faixa onde as bolinhas caem de verdade.
+    const STOPS = [[242, 112, 94], [247, 181, 56], [76, 201, 164], [140, 195, 255], [45, 63, 168]];
+    const binColor = b => { const sd = Math.sqrt(R * p * (1 - p)), lo = R * p - 2.2 * sd, t = Math.max(0, Math.min(1, (b - lo) / (4.4 * sd))) * (STOPS.length - 1), i = Math.min(STOPS.length - 2, Math.floor(t)), f = t - i; return `rgb(${STOPS[i].map((v, j) => Math.round(v + (STOPS[i + 1][j] - v) * f))})`; };
+    let cvs, ctx, raf = 0, timer = 0, balls = [], bins = [], hits = [], COLORS = [], total = 0, queue = 0, last = 0, lastSpawn = 0, p = 0.5;
+    const pegX = (r, k) => X0 + (k - r / 2) * DX;
+    const binX = b => X0 + (b - R / 2) * DX;
+    function reset() { COLORS = Array.from({ length: R + 1 }, (_, b) => binColor(b)); balls = []; bins = new Array(R + 1).fill(0); hits = Array.from({ length: R }, (_, r) => new Array(r + 1).fill(-1e9)); total = 0; }
+    function spawn(now) {
+      if (total >= MAX) reset();
+      let k = 0; const pts = [[X0, TOP]], ks = [];
+      for (let r = 0; r < R; r++) { ks.push(k); pts.push([pegX(r, k), Y0 + r * DY - 5]); if (Math.random() < p) k++; }
+      const slot = bins[k]++; total++;
+      pts.push([binX(k), BIN_TOP - 4]);
+      pts.push([binX(k) + ((slot % PER) - (PER - 1) / 2) * CELL, BASE - 1.5 - (Math.floor(slot / PER) + 0.5) * CELL]);
+      balls.push({ pts, ks, bin: k, seg: 0, t: 0, done: reduce, landed: reduce ? -1e9 : 0 });
+    }
+    function pos(b) {
+      const i = b.seg, [x0, y0] = b.pts[i], [x1, y1] = b.pts[i + 1], t = b.t;
+      if (i === 0 || i === b.pts.length - 2) return [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t * t];
+      return [x0 + (x1 - x0) * t, y0 + (y1 - y0) * t - 6 * Math.sin(Math.PI * t)];
+    }
+    function dur(b) {
+      const i = b.seg;
+      if (i === 0) return 160;
+      if (i === b.pts.length - 2) return 150 + (b.pts[i + 1][1] - b.pts[i][1]) * 1.5;
+      return 72;
+    }
+    function ball(x, y, r, fill) {
+      ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = fill; ctx.fill();
+      ctx.lineWidth = 1; ctx.strokeStyle = INK; ctx.stroke();
+      ctx.beginPath(); ctx.arc(x - r * 0.35, y - r * 0.35, r * 0.32, 0, 7); ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fill();
+    }
+    function curve() {
+      const mu = R * p, sd = Math.sqrt(R * p * (1 - p)), pts = [];
+      for (let x = -0.5; x <= R + 0.5001; x += 0.1) pts.push([X0 + (x - R / 2) * DX, BASE - total * Math.exp(-((x - mu) ** 2) / (2 * sd * sd)) / (sd * Math.sqrt(2 * Math.PI)) / PER * CELL]);
+      return pts;
+    }
+    function draw(now) {
+      ctx.clearRect(0, 0, 400, 300);
+      // funil
+      ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      ctx.beginPath(); ctx.moveTo(172, 0); ctx.lineTo(193, 13); ctx.lineTo(193, 17); ctx.moveTo(228, 0); ctx.lineTo(207, 13); ctx.lineTo(207, 17); ctx.stroke();
+      // fundo das caixas
+      ctx.fillStyle = '#F3F6FF'; ctx.beginPath(); ctx.roundRect(LEFT, BIN_TOP - 2, RIGHT - LEFT, BASE - BIN_TOP + 2, [10, 10, 0, 0]); ctx.fill();
+      const cv = total >= 15 ? curve() : null;
+      if (cv) {
+        ctx.beginPath(); ctx.moveTo(cv[0][0], BASE); cv.forEach(([x, y]) => ctx.lineTo(x, y)); ctx.lineTo(cv[cv.length - 1][0], BASE); ctx.closePath();
+        ctx.fillStyle = 'rgba(45,63,168,.08)'; ctx.fill();
+      }
+      ctx.strokeStyle = '#C9D2F0'; ctx.lineWidth = 2;
+      for (let b = 0; b <= R + 1; b++) { const x = LEFT + b * DX; ctx.beginPath(); ctx.moveTo(x, BIN_TOP); ctx.lineTo(x, BASE); ctx.stroke(); }
+      ctx.strokeStyle = INK; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(LEFT - 4, BASE); ctx.lineTo(RIGHT + 4, BASE); ctx.stroke();
+      // pinos: acendem em açafrão quando uma bolinha bate
+      for (let r = 0; r < R; r++) for (let k = 0; k <= r; k++) {
+        const glow = Math.max(0, 1 - (now - hits[r][k]) / 260);
+        ctx.beginPath(); ctx.arc(pegX(r, k), Y0 + r * DY, 2.4 + glow * 1.6, 0, 7);
+        if (glow > 0) { ctx.fillStyle = '#F7B538'; ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = INK; ctx.stroke(); } else { ctx.fillStyle = INK; ctx.fill(); }
+      }
+      // bolinhas: brancas enquanto caem, ganham a cor da caixa ao pousar, com um quique
+      balls.forEach(b => {
+        if (b.done) {
+          const [x, y] = b.pts[b.pts.length - 1], a = Math.min(1, (now - b.landed) / 220);
+          ball(x, y - Math.sin(Math.PI * a) * 4 * (1 - a), RAD * (1 + 0.35 * (1 - a)), COLORS[b.bin]);
+        } else { const [x, y] = pos(b); ball(x, y, RAD, '#FFFFFF'); }
+      });
+      if (cv) {
+        ctx.setLineDash([5, 4]); ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.beginPath();
+        cv.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke(); ctx.setLineDash([]);
+      }
+      // eixo e média
+      ctx.fillStyle = MUTED; ctx.font = '500 9px "JetBrains Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+      for (let b = 0; b <= R; b++) ctx.fillText(String(b), binX(b), BASE + 24);
+      if (total) {
+        const mean = bins.reduce((s, c, b) => s + b * c, 0) / total, mx = binX(mean);
+        ctx.beginPath(); ctx.moveTo(mx, BASE + 3); ctx.lineTo(mx - 5, BASE + 12); ctx.lineTo(mx + 5, BASE + 12); ctx.closePath();
+        ctx.fillStyle = '#F7B538'; ctx.fill(); ctx.lineWidth = 1.5; ctx.strokeStyle = INK; ctx.stroke();
+      }
+      // legenda
+      ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.font = '500 11px "Instrument Sans", sans-serif'; ctx.fillStyle = MUTED;
+      ctx.strokeStyle = INK; ctx.lineWidth = 2; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(12, 14); ctx.lineTo(32, 14); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillText(tr('curva esperada', 'expected curve'), 38, 14);
+      ctx.beginPath(); ctx.moveTo(22, 27); ctx.lineTo(17, 35); ctx.lineTo(27, 35); ctx.closePath(); ctx.fillStyle = '#F7B538'; ctx.fill(); ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = MUTED; ctx.fillText(tr('média', 'mean'), 38, 31);
+    }
+    function info() {
+      const mean = total ? bins.reduce((s, c, b) => s + b * c, 0) / total : 0;
+      status(`<b>${total}</b> ${tr('bolinhas', 'balls')} · ${tr('média', 'mean')} <b>${fmt(mean, 1)}</b> · ${tr('esperado', 'expected')} ${fmt(R * p, 1)}`);
+    }
+    function frame(now) {
+      const dt = Math.min(50, now - (last || now)); last = now;
+      if (queue > 0 && now - lastSpawn > 24) { spawn(now); queue--; lastSpawn = now; }
+      let busy = false;
+      balls.forEach(b => {
+        if (b.done) { if (now - b.landed < 240) busy = true; return; }
+        busy = true; b.t += dt / dur(b);
+        while (b.t >= 1 && !b.done) {
+          b.t -= 1; b.seg++;
+          if (b.seg >= 1 && b.seg <= R) hits[b.seg - 1][b.ks[b.seg - 1]] = now;
+          if (b.seg >= b.pts.length - 1) { b.done = true; b.landed = now; }
+        }
+      });
+      if (hits.some(row => row.some(h => now - h < 270))) busy = true;
+      draw(now); info();
+      if (busy || queue > 0) raf = requestAnimationFrame(frame); else { raf = 0; last = 0; }
+    }
+    function drop(n) {
+      if (reduce) { for (let i = 0; i < n; i++) spawn(0); draw(1e9); info(); return; }
+      queue += n;
+      if (!raf) raf = requestAnimationFrame(frame);
+    }
+    function ui() {
+      const lab = document.createElement('label'); lab.className = 'game-range';
+      const r = document.createElement('input'); r.type = 'range'; r.min = 20; r.max = 80; r.step = 5; r.value = Math.round(p * 100);
+      r.setAttribute('aria-label', tr('Chance de ir para a direita', 'Chance of going right'));
+      r.addEventListener('change', () => { p = r.value / 100; queue = 0; reset(); draw(performance.now()); drop(80); });
+      lab.append(tr('inclinação', 'tilt'), r);
+      setCtrls(lab, btn(tr('Soltar 50', 'Drop 50'), () => drop(50), 'go'));
+      info();
+    }
+    G.mount = () => {
+      [cvs, ctx] = makeCanvas(400, 300);
+      cvs.setAttribute('role', 'img'); cvs.setAttribute('aria-label', tr(...G.name));
+      cvs.addEventListener('click', () => drop(12));
+      stage.append(cvs);
+      reset(); ui(); draw(performance.now());
+      timer = setTimeout(() => drop(200), 450);
+    };
+    G.unmount = () => { cancelAnimationFrame(raf); clearTimeout(timer); raf = 0; last = 0; queue = 0; };
+    G.relabel = () => { ui(); draw(performance.now()); };
+  })(galton);
+
+  // 2. Desenhe um número: rede neural (64 → 48 → 10) treinada com os algarismos 8x8 do scikit-learn e traços sintéticos de mouse.
+  const NET = {"w1":[[0.136,-0.033,-0.11,0.16,-0.396,0.308,-0.204,0.138,0.116,-0.754,-0.657,-0.424,0.141,0.25,-0.486,0.091,-0.349,-0.203,0.076,0.229,0.065,0.11,-0.159,-0.574,-0.028,0.246,0.82,-0.317,-0.224,0.162,0.408,-0.106,0.05,0.757,0.729,-0.328,-0.348,0.271,0.467,0.413,-0.981,0.205,0.35,0.691,0.06,-0.169,0.121,-0.373,-0.184,-0.179,0.113,0.331,0.042,-0.279,-0.344,0.05,-0.052,0.058,0.374,0.277,0.134,-0.196,-0.225,-0.185],[-0.165,-0.149,-0.007,0.096,0.478,-0.268,-0.106,-0.419,0.13,0.197,0.031,0.015,0.238,0.409,0.393,-0.085,0.343,-0.04,0.026,-0.499,0.184,0.008,0.24,0.809,-0.329,0.115,-0.439,0.129,0.342,-0.007,-0.467,0.155,0.536,-0.124,-0.727,0.459,0.208,-0.304,-0.009,-0.507,0.784,0.159,0.361,0.062,-0.348,0.327,0.508,0.671,-0.261,-0.001,0.681,0.066,0.088,0.355,0.558,-0.049,0.034,-0.245,0.106,0.103,-0.053,-0.063,0.092,0.337],[0.186,0.292,0.356,-0.025,0.151,0.448,0.282,0.354,0.657,0.172,0.087,0.087,0.074,0.169,0.187,0.222,-0.151,0.037,0.058,0.517,-0.13,0.247,-0.18,-0.401,-0.173,0.221,0.543,0.66,0.185,0.565,0.171,-0.362,0.029,0.446,0.258,0.355,0.056,0.152,0.284,-0.118,-0.835,-0.024,-0.519,0.126,0.5,-0.01,-0.405,-0.338,0.151,-0.017,-0.535,-0.463,-0.177,-0.073,-0.644,0.28,-0.086,-0.089,-0.213,-0.457,0.325,0.097,-0.091,-0.385],[-0.337,-0.579,-0.235,0.787,0.662,-0.133,-0.39,-0.258,-0.879,-0.017,0.266,0.184,0.482,0.315,0.394,-0.493,0.339,0.377,-0.127,0.063,0.606,0.301,0.341,0.251,0.67,0.198,-0.106,0.197,-0.019,0.426,0.476,0.789,0.392,-0.483,-0.308,0.27,-0.314,0.177,0.133,-0.435,-0.039,-0.476,-0.13,-0.929,-0.527,0.159,0.038,-0.276,0.033,-0.279,0.197,-0.214,-0.058,-0.02,0.433,0.363,-0.021,0.043,-0.027,0.323,0.067,0.096,0.231,-0.023],[0.12,0.529,0.387,0.229,-0.093,0.141,0.526,-0.029,0.664,0.101,0.04,0.371,-0.029,0.099,0.255,0.328,-0.488,-0.404,0.461,-0.486,-0.605,-0.226,-0.293,-0.277,0.039,0.397,0.416,0.217,-0.184,0.02,-0.216,-0.025,-0.102,0.579,0.35,-0.005,-0.212,0.604,0.3,0.24,0.361,0.063,0.098,-0.07,0.454,0.673,0.282,0.03,-0.051,0.03,0.229,0.142,-0.035,-0.327,-0.482,-0.527,-0.001,-0.283,0.255,0.368,-0.136,-0.452,-0.487,-0.622],[-0.048,-0.373,0.011,0.755,0.271,-0.55,-0.84,0.113,-0.68,-0.454,0.07,-0.198,-0.075,-0.149,0.052,-0.036,0.156,-0.009,0.644,0.023,-0.068,0.566,0.14,-0.684,0.934,0.488,0.567,-0.37,-0.519,0.663,0.603,0.349,0.288,0.219,0.261,0.229,-0.723,-0.134,0.133,0.126,-0.87,0.051,0.593,0.651,0.006,0.103,0.156,-0.214,0.328,0.041,0.416,-0.069,0.099,0.219,-0.191,0.122,0.014,0.044,-0.145,0.356,0.715,0.128,0.232,0.251],[0.27,0.132,0.154,-0.435,-0.376,0.397,0.303,0.179,0.143,0.233,-0.086,-0.119,-0.037,-0.339,-0.762,0.211,-0.63,-0.115,0.056,0.375,-0.094,-0.725,-0.733,-0.796,-0.678,0.1,0.28,-0.008,0.28,-0.037,-0.066,-0.127,-0.261,0.519,0.507,-0.378,0.328,0.521,0.419,0.483,-0.75,-0.421,-0.466,0.225,0.33,0.201,0.062,0.093,0.088,0.02,-0.505,0.335,0.505,0.014,-0.036,-0.257,-0.093,-0.04,0.276,0.028,0.351,0.239,-0.101,-0.228],[0.283,0.429,0.369,0.296,0.72,0.653,0.966,0.078,0.14,-0.081,0.281,-0.2,-0.269,-0.089,0.286,-0.255,-0.884,-0.516,-0.427,-0.775,-0.523,-0.876,-0.888,-1.097,-0.355,0.316,-0.264,-0.458,-0.136,-0.121,-0.716,-0.829,-0.341,0.243,0.302,0.299,-0.414,-0.304,0.247,0.014,-0.528,-0.916,-0.005,-0.245,-0.156,0.344,0.009,0.75,-0.25,0.013,0.186,-0.031,0.185,0.618,0.541,-0.582,0.027,0.329,0.577,0.353,0.371,0.013,0.187,-0.297],[-0.045,0.028,-0.152,-0.034,0.19,-0.22,-0.376,-0.105,-0.332,0.196,0.23,0.134,0.451,0.096,0.156,-0.026,0.366,0.074,-0.218,-0.091,0.217,0.162,0.409,-0.111,0.09,-0.564,-0.416,-0.312,-0.401,0.093,0.407,0.372,0.526,0.299,-0.415,-0.158,0.011,-0.151,-0.161,-0.067,-0.091,-0.131,0.572,0.519,-0.107,0.131,0.218,0.062,-0.25,-0.345,-0.147,0.418,0.33,0.587,0.274,0.066,0.06,0.242,0.001,0.016,0.097,0.425,0.127,0.246],[0.058,-0.112,-0.328,-0.262,0.11,0.353,0.255,0.077,0.512,0.052,0.007,0.157,-0.122,0.241,-0.06,0.056,-0.407,0.251,-0.24,0.201,0.179,-0.41,-0.408,-0.06,-0.788,0.251,0.414,0.739,0.426,-0.405,-0.224,-0.252,0.484,0.178,0.119,0.329,0.476,-0.039,-0.04,0.152,0.333,0.158,-0.509,-0.427,0.579,0.414,0.016,0.241,-0.384,0.192,-0.165,-0.294,0.123,0.392,0.082,-0.21,-0.136,-0.257,0.08,0.305,0.106,0.272,-0.155,-0.389],[-0.003,0.079,0.355,-0.024,-0.529,-0.293,0.148,0.203,-0.17,0.544,0.061,0.099,-0.431,-0.37,-0.699,-0.073,0.784,0.473,-0.206,0.127,0.108,-0.306,-0.8,-0.599,-0.232,-0.495,0.01,0.408,0.549,-0.102,-1.058,-0.246,-0.281,0.796,0.643,0.679,0.3,-0.555,-0.588,-0.19,-0.58,0.491,0.533,0.411,-0.639,-1.183,-0.294,0.196,0.406,0.476,1.106,0.446,-0.147,-0.462,0.228,0.833,-0.007,0.904,0.307,0.416,0.127,-0.233,-0.153,0.531],[-0.008,-0.259,-0.092,-0.1,-0.22,0.317,0.248,-0.036,0.259,-0.056,0.095,0.263,-0.016,0.399,-0.022,0.148,0.349,0.381,0.135,0.267,-0.264,0.189,0.117,0.009,0.004,0.14,0.205,-0.534,-0.375,-0.112,-0.074,-0.011,-0.071,-0.028,-0.261,-0.672,-0.019,-0.078,-0.209,-0.246,-0.1,-0.271,-0.333,-0.505,0.301,0.178,0.052,-0.017,-0.041,-0.165,0.054,0.032,-0.04,0.195,0.25,-0.085,-0.0,-0.054,-0.009,-0.033,-0.098,0.234,0.415,0.144],[0.096,0.378,-0.134,-0.015,-0.05,-0.238,-0.355,0.161,0.145,0.02,-0.025,-0.493,-0.353,-0.2,-0.093,0.219,-0.654,-0.173,-0.292,-0.064,0.409,-0.243,0.024,-0.35,-1.018,-0.164,-0.276,0.575,-0.044,0.1,0.176,-0.317,0.569,0.438,0.274,0.536,0.41,0.044,-0.047,-0.078,-0.353,0.572,0.545,0.645,0.515,0.185,0.566,0.166,-0.216,0.136,0.22,-0.2,-0.133,0.411,-0.048,-0.735,0.038,0.278,-0.088,0.018,0.447,-0.256,-0.339,-1.059],[0.101,-0.013,0.163,-0.025,-0.022,-0.217,-0.53,0.251,-0.156,0.023,-0.119,-0.224,-0.088,-0.178,0.116,0.158,-0.13,0.012,0.241,-0.054,0.079,0.233,0.043,-0.49,-0.18,-0.06,0.146,-0.064,-0.423,0.155,0.754,0.139,0.448,0.375,0.382,-0.048,0.256,-0.477,-0.135,0.047,-0.308,0.381,0.332,0.547,0.089,0.248,0.355,0.038,0.031,0.123,-0.126,-0.054,0.246,0.219,0.021,-0.351,0.054,0.342,0.08,0.224,0.521,0.29,0.273,-0.039],[-0.315,-0.227,0.285,0.174,0.425,0.331,-0.401,-0.202,-0.467,0.244,0.343,0.327,0.138,0.297,0.383,-0.345,0.475,0.441,0.441,0.074,0.331,0.206,0.097,0.923,0.401,0.555,-0.114,0.451,0.313,-0.315,-0.369,0.133,0.379,-0.19,-0.3,-0.047,-0.209,-0.203,-0.246,-0.262,0.621,-0.175,-0.316,-0.329,-0.385,-0.191,0.021,0.323,0.139,0.383,0.315,-0.185,0.397,0.245,0.338,0.592,-0.044,-0.278,0.356,0.427,0.168,0.116,0.068,0.396],[0.002,0.197,0.352,0.05,0.406,0.106,0.242,0.064,0.386,0.731,0.362,0.31,0.237,0.257,0.232,0.18,0.033,-0.211,-0.157,0.049,0.165,0.571,0.347,0.331,-0.443,-0.416,0.308,0.415,0.621,0.001,0.437,-0.282,0.006,-0.352,-0.19,0.531,0.609,0.397,0.083,-0.164,-0.339,0.149,-0.396,-0.047,0.595,0.169,0.121,-0.34,0.038,-0.06,-0.53,-0.278,-0.175,-0.589,-0.079,0.146,-0.002,-0.162,-0.171,-0.633,0.001,-0.402,-0.133,0.089],[-0.221,-0.407,-0.096,0.188,0.169,-0.089,-0.019,0.216,-0.219,-0.105,-0.147,-0.029,-0.169,0.21,0.56,-0.158,-0.062,-0.057,0.327,0.27,-0.026,0.347,-0.173,-0.256,0.118,-0.194,0.428,0.493,0.268,0.563,0.381,0.125,0.387,0.315,0.342,0.264,0.253,-0.025,0.076,-0.459,-0.557,0.17,-0.044,-0.33,-0.034,0.104,0.287,-0.137,0.168,-0.069,0.021,-0.237,-0.426,0.036,0.073,0.101,-0.003,0.035,-0.028,0.104,0.212,0.234,-0.016,-0.211],[0.197,0.208,0.083,0.398,0.512,0.058,0.215,0.294,0.381,0.61,0.425,-0.154,0.011,0.419,0.022,0.259,-0.38,-0.076,-0.431,-0.518,0.216,0.561,0.107,0.163,-0.128,-0.343,0.392,0.37,0.527,0.108,0.371,0.036,-0.181,-0.182,0.092,0.525,0.53,0.374,0.445,0.187,-0.375,-0.287,-0.639,-0.601,0.093,0.064,0.051,-0.527,-0.117,-0.347,-0.468,-0.383,-0.367,-0.258,0.089,-0.42,0.079,0.153,-0.251,-0.199,-0.252,-0.1,-0.014,-0.51],[0.059,0.249,0.152,0.365,0.498,0.058,0.134,0.102,-0.189,0.359,0.205,0.018,-0.006,0.351,0.3,-0.275,0.288,0.156,-0.14,-0.278,0.217,0.543,0.549,0.667,0.001,0.072,-0.183,0.19,0.007,-0.103,0.771,0.609,-0.307,-0.895,-0.8,0.194,-0.067,0.086,0.106,0.038,0.287,-0.334,-0.467,-0.783,-0.241,0.447,0.032,-0.437,0.222,-0.091,-0.145,-0.264,0.012,-0.291,0.631,0.09,0.076,0.27,-0.299,-0.121,-0.035,-0.362,-0.177,0.113],[0.208,0.082,-0.337,-0.059,-0.129,-0.249,-0.408,0.391,-0.122,0.243,-0.385,-0.121,0.152,-0.369,-0.444,0.095,-0.296,0.289,0.379,-0.008,0.228,-0.093,-0.041,-0.694,0.132,0.28,0.08,-0.347,-0.363,0.148,0.323,-0.032,0.05,0.407,0.281,-0.226,-0.234,0.216,0.006,0.35,-0.623,0.23,0.564,0.416,0.392,0.254,0.068,-0.18,0.318,0.074,-0.329,-0.063,0.48,0.059,0.065,-0.007,0.022,0.223,-0.441,0.163,0.232,0.076,0.583,0.17],[0.079,0.025,0.527,0.237,0.232,-0.291,-0.246,-0.216,0.074,-0.18,0.215,-0.062,-0.355,-0.008,0.271,-0.238,0.045,0.486,0.543,-0.407,0.012,0.078,-0.107,0.902,0.119,0.908,0.382,0.534,0.176,-0.287,-0.144,0.08,-0.004,-0.302,-0.564,0.392,-0.187,-0.164,-0.253,0.153,1.068,0.275,0.007,-0.243,-0.098,0.449,0.623,0.481,0.145,0.228,0.373,0.226,0.218,0.173,0.163,0.057,-0.009,-0.37,0.453,0.253,0.039,-0.254,0.173,0.085],[0.143,0.015,-0.239,0.092,-0.305,-0.197,-0.142,0.338,-0.003,-0.555,-0.437,-0.237,-0.07,-0.492,-0.44,0.396,-0.58,-0.767,-0.55,-0.099,0.029,-0.705,0.029,-0.277,-0.384,0.149,0.334,0.55,0.299,-0.131,-0.038,-0.26,-0.173,0.575,0.835,0.305,0.073,0.131,0.568,0.209,0.014,0.294,0.142,0.55,0.623,-0.431,0.177,-0.04,-0.408,0.181,0.233,0.512,0.207,-0.118,-0.152,-0.214,-0.039,0.168,0.518,0.283,0.097,-0.006,-0.716,-0.075],[0.07,0.186,0.136,-0.333,-0.491,-0.4,0.13,0.302,0.065,-0.072,-0.169,-0.181,-0.49,0.143,0.064,0.058,-0.343,-0.04,0.497,-0.056,-0.398,-0.046,-0.177,-0.155,0.457,0.618,0.419,0.446,-0.096,-0.097,0.088,-0.132,0.305,0.374,0.454,0.299,-0.265,0.381,0.168,0.356,0.014,-0.055,0.521,0.066,0.027,0.262,0.141,0.205,0.061,0.02,0.181,-0.223,0.005,-0.112,0.075,-0.146,-0.082,-0.072,0.179,0.371,0.584,0.16,0.029,-0.329],[-0.003,-0.021,0.253,-0.142,0.217,0.179,-0.428,-0.004,-0.075,-0.095,0.023,-0.165,0.249,0.103,0.044,0.066,-0.144,-0.216,0.201,0.252,0.278,0.01,-0.173,-0.046,-0.145,-0.078,-0.382,0.325,-0.385,-0.375,0.482,-0.095,-0.028,-0.328,-0.033,-0.173,-0.347,-0.373,-0.261,-0.156,-0.067,0.423,0.37,-0.314,-0.209,-0.03,-0.173,-0.183,0.147,0.24,0.385,-0.182,0.043,0.105,0.026,0.005,0.059,-0.077,0.147,-0.103,0.123,0.05,0.249,-0.378],[0.03,0.675,0.558,0.352,-0.113,-0.007,0.128,-0.036,0.384,0.64,-0.075,-0.098,0.012,0.349,-0.042,0.26,-0.094,-0.567,-0.717,-0.349,0.245,0.685,0.238,-0.403,-0.096,-0.614,0.042,0.105,-0.062,0.028,0.452,0.063,-0.204,0.23,0.56,-0.137,0.007,0.236,0.164,0.575,-0.179,-0.152,0.163,0.325,0.64,0.296,-0.14,0.06,0.059,0.109,-0.77,0.105,-0.231,-0.38,-0.42,-0.534,0.105,0.339,-0.027,-0.106,-0.19,-0.469,-0.653,-0.67],[0.063,0.555,0.438,0.221,-0.498,-0.7,-0.589,-0.013,0.073,-0.263,0.427,-0.051,-0.471,0.115,0.368,0.513,-0.659,-0.141,0.624,-0.618,0.151,0.562,0.716,0.3,-0.304,0.192,0.541,0.048,0.453,0.072,0.255,-0.358,-0.32,-0.313,-0.512,-0.182,0.355,0.078,-0.259,-0.088,-0.119,-0.494,-1.054,0.198,0.028,-0.004,0.055,-0.354,-0.054,-0.068,0.046,0.228,-0.411,-0.393,-0.061,-0.057,-0.016,-0.863,0.194,0.523,-0.312,-0.276,0.045,0.319],[-0.097,0.031,0.518,0.313,0.325,0.35,-0.165,-0.275,-0.139,0.467,0.601,0.445,0.37,0.262,0.323,-0.074,0.608,0.282,-0.083,0.062,0.608,0.476,0.34,0.435,0.031,-0.298,-0.184,0.093,0.438,0.101,-0.036,0.435,0.003,-0.212,-0.282,0.188,0.22,-0.009,-0.466,-0.396,0.008,-0.296,-0.656,-0.271,-0.296,-0.283,-0.091,0.147,0.117,-0.115,-0.455,-0.481,0.248,0.112,0.286,0.526,-0.037,0.03,-0.105,-0.008,0.014,-0.038,0.4,0.404],[-0.114,-0.477,0.004,0.049,0.649,0.155,-0.375,-0.327,-0.179,0.149,0.049,0.114,-0.248,0.501,0.647,-0.285,0.384,0.47,0.154,-0.167,-0.161,0.309,0.295,0.295,0.342,0.636,0.29,0.303,0.092,-0.14,-0.418,0.407,0.513,-0.088,0.042,0.015,-0.429,-0.343,-0.087,0.215,0.484,0.082,0.096,-0.68,-0.352,0.125,0.167,0.396,-0.233,-0.065,0.256,-0.284,0.135,0.257,-0.096,-0.112,-0.163,-0.392,-0.08,0.575,0.236,-0.229,-0.263,-0.266],[0.176,-0.087,0.123,-0.204,-0.219,0.299,0.52,0.359,0.086,-0.069,-0.02,0.163,0.388,-0.247,-0.468,0.277,-0.024,0.239,0.243,0.324,0.068,-0.454,-0.014,0.515,0.164,0.171,0.511,0.213,0.659,-0.126,-0.513,-0.378,-0.751,-0.332,-0.018,-0.323,0.35,-0.028,-0.197,0.388,0.321,-0.202,-0.635,0.132,0.324,-0.332,-0.8,0.033,0.228,0.162,-0.319,0.31,0.331,0.228,-0.399,0.643,-0.055,0.076,0.559,-0.051,-0.126,0.452,0.451,0.292],[-0.017,0.071,0.086,-0.122,0.046,0.181,0.384,-0.125,0.267,0.291,0.07,0.447,0.498,-0.131,-0.13,0.122,0.386,0.116,0.037,-0.234,-0.005,-0.177,0.178,-0.565,0.17,-0.75,-0.613,-0.504,-0.235,0.181,0.157,0.17,-0.49,-0.456,-0.421,0.21,0.512,-0.145,-0.333,-0.033,-0.559,-0.822,0.535,0.912,0.162,-0.279,-0.443,0.204,-0.096,-0.505,0.131,0.294,-0.118,0.059,-0.005,0.049,0.131,0.432,-0.263,-0.049,-0.099,0.35,-0.005,0.401],[-0.164,-0.902,-0.467,0.095,-0.173,0.465,0.27,-0.169,-0.448,-0.346,-0.266,-0.048,0.188,0.635,0.467,-0.157,-0.241,0.197,-0.097,-0.232,-0.234,-0.41,0.172,0.14,-0.818,-0.141,-0.01,0.286,-0.169,-0.049,-0.857,0.481,0.784,0.553,-0.035,0.294,0.028,-0.003,-0.298,-0.766,0.435,-0.415,0.189,-0.208,-0.345,0.1,-0.216,0.141,-0.333,-0.622,0.356,0.37,0.354,0.828,0.936,-0.118,-0.018,0.57,0.502,0.524,-0.188,0.578,0.294,0.164],[0.075,-0.413,-0.706,-0.319,-0.058,0.271,0.214,0.488,-0.411,-0.18,-0.486,-0.076,-0.121,-0.522,-0.483,0.136,-0.202,-0.041,-0.035,0.732,0.464,-0.054,-0.045,-0.888,-0.146,-0.189,0.195,0.195,0.606,0.446,0.589,-0.26,-0.22,0.517,0.496,0.167,0.557,0.12,-0.016,-0.058,-0.836,-0.026,-0.317,0.209,0.469,-0.193,-0.295,-0.443,0.339,0.25,-0.439,0.065,0.287,0.121,0.454,0.659,-0.057,0.6,0.08,-0.198,0.318,0.421,0.325,0.157],[0.341,0.575,0.079,-0.521,-0.496,-0.032,-0.109,0.423,0.683,-0.2,-0.101,0.116,0.011,-0.028,-0.472,0.766,-0.63,0.194,0.577,0.118,-0.851,-0.571,-0.171,-0.21,-0.244,0.288,0.586,-0.3,-0.396,-0.424,-0.643,-0.68,-0.16,0.748,0.452,-0.671,-0.092,0.195,0.27,0.741,0.138,0.439,0.459,0.913,0.737,0.588,0.421,0.181,-0.176,-0.011,0.026,-0.014,0.347,0.2,0.015,-0.407,-0.041,-0.25,-0.097,0.269,0.461,0.113,-0.084,-0.404],[0.007,-0.053,-0.138,0.124,0.14,0.153,-0.171,0.004,-0.09,-0.164,0.016,-0.219,-0.108,-0.212,-0.176,0.0,0.02,-0.004,0.032,-0.114,-0.027,-0.076,-0.01,0.017,-0.009,-0.073,0.038,0.132,-0.046,-0.151,0.114,0.037,-0.003,-0.164,-0.038,0.091,0.107,0.105,0.004,0.035,0.012,0.016,-0.164,-0.101,-0.014,0.148,0.015,0.071,-0.054,-0.074,0.068,-0.025,-0.232,-0.198,0.112,0.061,-0.0,-0.11,-0.087,0.037,-0.263,0.106,-0.001,0.013],[0.043,0.178,0.239,0.298,0.187,0.199,0.266,0.185,0.284,0.581,0.316,0.645,0.477,0.018,-0.215,0.142,-0.417,-0.32,-0.663,0.186,0.32,0.104,-0.021,-0.206,-0.453,-1.008,-0.254,0.123,0.154,-0.067,0.132,0.091,-0.259,0.43,0.364,-0.434,0.116,0.529,0.856,0.561,-0.24,0.068,-0.121,0.115,0.554,0.211,-0.223,-0.13,-0.196,-0.036,-0.476,0.038,-0.104,-0.323,-0.399,-0.909,0.073,0.471,0.108,-0.307,-0.567,-0.415,-0.92,-0.876],[0.015,0.249,0.009,-0.384,-0.178,0.607,0.404,-0.164,0.252,0.314,0.015,0.423,0.461,0.436,-0.04,0.315,0.308,0.068,-0.363,-0.556,-0.123,0.166,0.114,0.06,-0.268,-0.551,-0.743,-0.736,-0.304,0.253,-0.161,0.223,-0.392,-0.562,-0.416,-0.322,0.532,-0.057,-0.401,-0.117,-0.081,-0.443,0.106,0.65,0.343,-0.028,-0.153,0.227,-0.184,0.06,0.022,0.505,0.296,0.478,0.37,0.064,0.151,0.119,-0.326,-0.153,-0.379,0.415,0.358,0.322],[0.322,0.558,0.028,-0.631,-0.07,0.09,-0.074,-0.132,0.602,0.301,-0.24,0.084,0.26,-0.155,-0.492,0.346,-0.268,-0.083,0.112,0.035,-0.317,-0.727,0.066,0.139,0.157,0.401,0.246,-0.027,-0.136,-0.465,-0.459,-0.133,-0.321,-0.081,0.029,-0.435,-0.21,0.516,0.523,0.729,0.736,0.472,0.468,0.074,0.225,0.708,0.391,0.402,-0.134,0.397,0.178,0.143,0.427,0.141,0.109,-0.298,0.059,-0.059,0.223,0.024,0.165,-0.373,-0.195,-0.415],[-0.064,-0.454,-0.134,0.226,-0.004,0.523,-0.011,-0.071,-0.311,-0.412,0.031,0.453,0.135,0.05,-0.02,-0.64,0.502,0.431,0.272,0.713,0.502,-0.091,0.224,0.494,0.75,0.298,0.238,-0.127,0.067,0.499,-0.325,0.279,-0.172,-0.452,-0.333,0.083,0.152,0.124,-0.483,-0.103,0.689,-0.523,-0.574,-0.168,-0.268,-0.324,-0.551,0.043,0.321,0.026,0.083,0.375,0.342,0.282,0.25,0.713,-0.086,-0.067,0.29,-0.073,-0.024,0.258,0.394,0.488],[0.289,0.486,0.444,0.073,0.058,0.188,-0.483,-0.219,0.286,0.25,0.226,0.041,-0.339,-0.338,-0.068,0.419,0.432,0.36,0.377,-0.209,-0.325,-0.234,-0.009,0.011,0.228,0.158,0.196,-0.237,0.208,0.005,0.223,-0.666,-0.28,0.144,0.305,-0.224,0.377,-0.142,-0.447,-0.049,-0.274,0.439,0.519,0.84,0.011,-0.415,-0.045,0.232,0.343,0.531,-0.171,0.066,0.467,0.395,-0.179,0.187,0.006,-0.111,-0.135,-0.246,0.083,0.048,0.217,0.502],[0.01,-0.23,0.341,0.147,-0.246,0.5,0.383,-0.372,-0.247,0.297,0.296,0.569,0.335,-0.187,-0.126,-0.168,0.403,0.134,0.144,0.327,0.08,0.267,0.239,0.087,0.587,-0.285,-0.13,-0.454,-0.069,0.256,0.287,0.134,-0.514,0.026,0.062,-0.268,-0.042,0.075,-0.016,-0.16,-0.261,-0.388,-0.134,0.35,-0.213,-0.48,-0.092,0.09,0.152,0.012,-0.063,0.54,0.132,0.169,-0.441,0.501,0.126,0.069,-0.068,-0.076,-0.244,0.322,0.065,0.259],[-0.027,0.238,0.379,0.289,0.238,0.156,0.211,-0.099,0.223,0.424,0.363,0.62,0.461,0.107,0.277,0.282,0.524,0.09,-0.118,-0.546,0.083,-0.294,0.01,0.374,-0.388,-0.471,-0.689,-0.462,0.174,-0.187,-0.691,0.034,-0.375,-0.301,-0.537,0.022,0.364,-0.022,-0.194,0.036,0.601,-0.062,0.028,0.581,-0.31,0.041,0.344,0.558,-0.006,0.187,0.008,0.371,0.37,0.416,0.404,0.01,0.038,0.198,0.218,0.024,0.091,-0.133,0.091,0.466],[-0.205,-0.204,-0.291,-0.086,-0.072,-0.041,-0.161,0.237,-0.46,-0.274,-0.258,-0.068,-0.147,0.101,0.35,-0.29,0.095,0.023,-0.098,-0.257,-0.039,0.015,0.252,0.476,-0.252,-0.068,-0.425,0.469,0.276,-0.141,-0.489,0.326,0.383,-0.173,-0.479,0.736,0.091,-0.228,-0.27,-0.401,0.947,0.029,0.001,-0.298,0.075,0.39,0.436,0.176,0.187,0.12,0.557,0.221,0.15,0.456,0.451,0.158,-0.072,-0.099,0.191,0.32,0.508,0.274,0.356,0.127],[-0.109,-0.414,-0.356,-0.066,0.072,0.009,-0.282,0.039,-0.24,0.055,-0.393,-0.002,0.086,0.372,-0.062,-0.348,-0.245,-0.029,-0.548,-0.143,0.31,-0.075,0.216,-0.093,-0.306,0.152,-0.488,0.13,-0.085,-0.291,-0.4,0.282,0.654,0.473,0.146,-0.049,0.079,-0.026,0.006,0.058,0.547,0.132,0.295,-0.13,-0.124,0.234,0.609,0.407,-0.413,0.091,0.412,0.505,0.476,0.296,0.647,-0.412,-0.028,0.024,0.393,0.34,0.412,0.136,-0.088,-0.06],[0.015,0.126,0.446,0.297,0.092,0.123,1.175,0.173,0.13,-0.215,0.227,0.252,0.307,-0.178,-0.191,-0.268,0.044,-0.436,0.1,0.086,-0.34,-0.665,-1.018,-0.736,0.657,0.203,0.471,-0.12,0.491,0.411,0.055,0.183,-0.149,-0.092,0.228,-0.001,-0.053,0.581,0.7,0.008,-0.669,-0.956,-0.517,-0.382,-0.5,-0.039,-0.009,0.055,-0.147,-0.399,0.235,-0.165,-0.38,-0.497,-0.022,-0.007,0.024,-0.139,0.451,0.321,-0.167,0.016,0.03,-0.248],[-0.069,-0.217,0.482,0.483,0.119,-0.229,0.052,0.305,-0.267,0.361,0.115,-0.08,-0.065,0.24,0.433,0.284,0.263,0.243,0.047,-0.437,-0.115,0.389,0.268,-0.003,0.652,0.23,0.368,-0.515,-0.35,0.287,0.485,0.33,-0.286,-0.002,0.297,0.517,0.401,0.354,0.417,-0.041,-0.481,-0.479,-0.376,0.092,0.452,-0.015,-0.183,-0.438,0.334,-0.214,-0.752,0.074,-0.059,-0.604,-0.183,0.351,0.091,0.223,0.311,-0.404,-0.393,-0.465,0.425,0.691],[0.076,0.32,0.598,0.362,-0.025,-0.127,0.333,-0.239,-0.144,0.384,0.255,0.504,0.538,0.177,0.061,0.375,0.44,0.118,0.358,-0.058,0.061,0.129,0.433,0.28,0.559,0.21,-0.083,-0.784,-0.449,0.361,0.21,-0.097,-0.657,-0.551,-0.602,-0.766,-0.224,-0.09,0.096,0.168,0.116,-0.238,0.537,0.267,-0.554,-0.124,-0.395,0.118,0.054,0.145,0.551,0.537,0.094,-0.026,-0.088,0.29,0.156,0.063,0.225,-0.129,-0.416,-0.038,0.303,0.41],[0.003,-0.229,0.08,0.156,-0.028,0.259,0.342,0.062,-0.058,-0.104,0.169,0.519,0.233,0.057,-0.205,-0.053,-0.29,0.099,0.518,0.085,-0.497,0.103,-0.354,-0.097,0.429,0.522,0.245,0.071,-0.39,0.018,-0.309,0.101,-0.111,-0.146,-0.017,-0.23,-0.549,0.148,0.524,0.544,0.481,-0.273,0.024,-1.117,-0.406,0.357,0.06,0.272,0.018,0.167,0.516,0.318,-0.027,-0.225,0.054,-0.097,0.001,-0.296,0.112,0.369,0.193,-0.239,-0.128,-0.493],[-0.091,0.205,0.7,0.305,0.512,0.142,0.145,-0.258,0.529,0.357,0.625,0.425,0.396,0.346,0.493,0.073,0.285,-0.007,0.161,-0.058,-0.522,0.321,0.327,0.085,0.396,0.018,0.482,0.322,-0.143,0.361,0.726,0.387,0.528,0.491,0.061,0.12,-0.33,0.179,0.273,-0.205,-0.55,-0.054,0.375,0.029,-0.228,0.111,0.102,-0.121,-0.18,-0.323,-0.047,-0.378,-0.175,-0.307,-0.74,-0.142,0.057,-0.135,-0.363,-0.093,-0.041,-0.36,-0.353,-0.517]],"b1":[0.025,-0.203,0.487,0.013,0.057,0.151,0.171,0.213,0.16,0.032,0.078,-0.036,-0.121,-0.174,-0.294,0.291,0.196,0.119,0.158,0.193,-0.039,0.315,0.196,-0.001,0.106,0.132,0.087,-0.196,0.091,0.415,-0.151,0.553,0.312,-0.072,0.276,0.256,0.237,-0.042,-0.027,0.126,-0.034,0.065,0.021,0.034,-0.006,0.168,0.321,0.101],"w2":[[0.687,-0.694,-0.504,0.325,0.291,0.91,-0.62,-0.584,0.379,-0.449,-2.274,-0.072,-0.963,0.392,0.158,-0.854,-0.456,-0.582,-0.23,0.587,-0.048,-0.286,0.373,-0.238,0.547,-1.126,-0.305,0.662,-0.474,-0.159,-0.069,-0.863,0.168,0.116,-0.166,-0.465,0.477,-0.113,-0.119,0.35,-0.344,-0.688,0.197,-0.716,0.44,0.732,0.764,0.508],[0.849,-0.55,0.47,-0.083,-0.805,-0.796,0.657,-0.16,0.01,0.363,1.18,0.632,-0.568,-0.44,0.066,0.161,-0.189,-0.106,-0.007,-0.183,-0.644,0.645,-0.273,-0.839,-0.139,-1.413,0.501,-0.886,0.868,0.513,0.4,0.658,-0.24,-0.139,0.608,0.282,-0.787,0.669,-0.029,0.394,-0.077,-0.373,-0.122,-1.125,-1.136,-0.833,-0.938,-0.67],[-0.818,0.639,-0.846,-0.198,-0.869,0.177,-0.703,0.661,0.709,-0.839,0.229,0.093,0.188,0.457,0.341,-0.419,-0.402,-1.007,-0.372,0.315,0.16,-0.578,-0.681,0.949,-0.401,0.054,0.241,-0.654,-0.183,0.703,0.197,-0.398,-0.48,0.028,-1.061,0.78,0.15,0.29,0.993,0.614,0.646,-0.137,-0.07,-0.718,0.215,0.82,-1.05,-0.406],[-0.754,0.801,-0.741,0.365,-0.459,-0.979,-0.05,1.508,0.215,0.289,-2.033,0.353,0.249,-0.461,0.616,0.226,-0.478,0.43,0.727,-0.289,0.376,0.178,-0.69,-0.525,0.893,-0.158,0.356,0.244,-0.373,-0.837,0.409,-0.515,-0.469,-0.253,0.58,0.108,0.599,-0.232,-0.96,-0.553,0.509,0.621,0.669,-0.362,-0.311,-0.427,-0.078,-0.714],[0.501,-1.03,0.538,-0.896,-0.146,0.318,0.606,-0.908,-0.391,0.052,-0.411,-0.237,0.575,0.745,-0.72,0.338,0.028,0.697,0.148,0.803,-0.077,0.194,0.258,0.577,0.524,0.959,-0.106,-0.835,-0.019,-0.872,-1.979,0.584,0.388,0.144,0.108,-0.845,0.671,-0.743,0.701,-0.444,-0.979,-0.617,-0.448,-0.803,0.483,-0.486,-0.726,-0.259],[-0.455,-0.065,0.305,-0.726,0.53,-0.669,0.508,1.566,-0.876,0.201,-1.091,-0.55,-0.975,-0.623,0.479,0.072,-0.291,-0.435,-0.571,-0.707,0.558,-0.106,0.398,-0.505,-0.61,0.593,0.06,0.259,0.709,-0.63,-0.436,-0.695,0.573,-0.155,-0.117,-0.624,0.722,0.19,0.505,0.121,-0.005,-0.257,-0.643,1.189,-0.75,0.26,0.686,0.163],[0.216,0.222,-0.458,-0.727,0.454,0.067,0.088,0.442,-0.16,0.152,-0.366,0.22,0.461,0.078,-0.613,-0.779,0.255,-0.803,-0.137,0.097,0.064,0.806,0.742,-0.348,0.005,-0.924,-1.023,-0.03,-0.274,0.483,1.112,0.285,0.355,-0.276,-0.909,0.426,0.195,-0.329,-0.513,-0.572,-0.465,0.638,0.654,0.445,-0.077,-0.589,0.012,-0.98],[0.212,-0.059,0.313,-0.099,0.633,-0.586,0.139,-0.358,0.099,-0.451,0.308,0.81,0.305,-0.505,-0.919,0.475,-0.034,0.746,0.576,-0.433,-0.724,0.361,-0.689,-0.475,0.991,-0.304,0.014,-0.434,-0.746,0.471,-0.729,-0.528,-0.169,-0.147,1.076,0.524,-0.255,-0.853,-0.687,0.315,0.117,-0.943,-0.544,0.583,0.543,0.538,-0.255,0.849],[-0.55,0.554,0.518,0.035,-0.044,-0.056,-1.021,-1.82,0.063,0.461,0.047,-0.309,0.665,0.397,0.518,0.216,0.37,-0.174,-1.096,-0.507,0.298,-0.313,0.148,0.451,-0.908,-0.085,0.374,0.621,-0.775,0.132,0.281,-0.328,-0.159,0.191,-0.467,-0.245,-0.509,-0.326,0.237,-0.419,-0.112,0.161,-0.044,-1.05,-0.709,-1.059,-0.637,0.599],[-1.162,-0.005,0.327,0.882,-0.216,0.292,-1.037,-1.367,-0.544,-0.227,-0.95,-0.864,-1.183,-0.446,0.564,0.358,0.566,0.404,0.469,-0.664,0.319,-1.319,-0.048,0.292,-0.329,-0.392,0.365,0.536,-0.195,-1.194,-0.703,0.009,-1.688,-0.101,-0.44,-1.73,-1.101,0.423,-0.513,0.038,-0.622,0.162,-0.518,0.628,0.776,-0.076,0.237,0.32]],"b2":[-0.247,0.443,0.098,0.067,0.06,-0.111,0.124,0.023,0.062,0.042]};
+  function forward(x) {
+    const h = NET.b1.map((b, i) => { let s = b; const w = NET.w1[i]; for (let j = 0; j < 64; j++) s += w[j] * x[j]; return s > 0 ? s : 0; });
+    const o = NET.b2.map((b, i) => { let s = b; const w = NET.w2[i]; for (let j = 0; j < h.length; j++) s += w[j] * h[j]; return s; });
+    const m = Math.max(...o), e = o.map(v => Math.exp(v - m)), z = e.reduce((a, b) => a + b, 0);
+    return e.map(v => v / z);
+  }
+  const digit = {
+    name: ['Desenhe um número', 'Draw a number'],
+    cap: ['Uma rede neural pequena, que treinei com 1.797 algarismos escritos à mão e milhares de traços sintéticos, roda aqui no seu navegador. Ela acerta 97% dos algarismos reais de teste. Desenhe um número de 0 a 9.', 'A small neural network I trained on 1,797 handwritten digits plus thousands of synthetic strokes runs right here in your browser. It gets 97% of the real test digits right. Draw a number from 0 to 9.']
+  };
+  (function (G) {
+    const S = 280;
+    let pad, pctx, see, sctx, seeT, rows = [], strokes = [], cur = null, probs = null, tick = 0;
+    function xy(e) { const r = pad.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * S, (e.clientY - r.top) / r.height * S]; }
+    function paint() {
+      pctx.clearRect(0, 0, S, S);
+      if (!strokes.length) {
+        pctx.fillStyle = '#9AA3CC'; pctx.font = '600 18px "Instrument Sans", sans-serif'; pctx.textAlign = 'center'; pctx.textBaseline = 'middle';
+        pctx.fillText(tr('desenhe aqui', 'draw here'), S / 2, S / 2);
+        return;
+      }
+      pctx.strokeStyle = INK; pctx.lineWidth = 18; pctx.lineCap = pctx.lineJoin = 'round';
+      strokes.forEach(st => { pctx.beginPath(); st.forEach(([x, y], i) => (i ? pctx.lineTo(x, y) : pctx.moveTo(x, y))); if (st.length === 1) pctx.lineTo(st[0][0] + 0.1, st[0][1]); pctx.stroke(); });
+    }
+    // Mesmo preparo do treino: o traço é redesenhado numa grade 32x32 e vira 8x8 pela média de blocos 4x4.
+    function features() {
+      const pts = strokes.flat(); if (!pts.length) return null;
+      let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+      pts.forEach(([x, y]) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); });
+      const s = Math.min(27 / Math.max(y1 - y0, 1), 22 / Math.max(x1 - x0, 1)), ox = 16 - (x0 + x1) / 2 * s, oy = 16 - (y0 + y1) / 2 * s;
+      const c = document.createElement('canvas'); c.width = c.height = 32;
+      const g = c.getContext('2d');
+      g.lineWidth = 5.5; g.lineCap = g.lineJoin = 'round'; g.strokeStyle = '#000';
+      strokes.forEach(st => { g.beginPath(); st.forEach(([x, y], i) => (i ? g.lineTo(x * s + ox, y * s + oy) : g.moveTo(x * s + ox, y * s + oy))); if (st.length === 1) g.lineTo(st[0][0] * s + ox + 0.01, st[0][1] * s + oy); g.stroke(); });
+      const a = g.getImageData(0, 0, 32, 32).data, v = new Array(64).fill(0);
+      for (let yy = 0; yy < 32; yy++) for (let xx = 0; xx < 32; xx++) v[(yy >> 2) * 8 + (xx >> 2)] += a[(yy * 32 + xx) * 4 + 3] / 255 / 16;
+      return v;
+    }
+    function run() {
+      const v = features();
+      sctx.clearRect(0, 0, 8, 8);
+      if (!v) { probs = null; show(); return; }
+      const img = sctx.createImageData(8, 8);
+      v.forEach((q, i) => { img.data[i * 4] = 20; img.data[i * 4 + 1] = 26; img.data[i * 4 + 2] = 70; img.data[i * 4 + 3] = Math.round(Math.min(1, q) * 255); });
+      sctx.putImageData(img, 0, 0);
+      probs = forward(v); show();
+    }
+    function show() {
+      const top = probs ? probs.indexOf(Math.max(...probs)) : -1;
+      rows.forEach((r, d) => {
+        r.classList.toggle('top', d === top);
+        r.querySelector('s').style.width = probs ? (probs[d] * 100).toFixed(1) + '%' : '0';
+        r.querySelector('b').textContent = probs ? pct(probs[d]) : '—';
+      });
+      seeT.textContent = tr('o que a rede vê', 'what the network sees');
+      status(probs ? `${tr('acho que é', 'I think it is')} <b>${top}</b> · <b>${pct(probs[top])}</b> ${tr('de certeza', 'sure')}` : tr('desenhe um algarismo de 0 a 9', 'draw a digit from 0 to 9'));
+    }
+    function ui() {
+      setCtrls(btn(tr('Limpar', 'Clear'), () => { strokes = []; cur = null; paint(); run(); }));
+    }
+    G.mount = () => {
+      stage.classList.add('dg-mode');
+      const wrap = document.createElement('div'); wrap.className = 'dg';
+      [pad, pctx] = makeCanvas(S, S); pad.className = 'dg-pad';
+      pad.setAttribute('aria-label', tr('Área para desenhar', 'Drawing area'));
+      const side = document.createElement('div'); side.className = 'dg-side';
+      const seeW = document.createElement('div'); seeW.className = 'dg-see';
+      see = document.createElement('canvas'); see.width = see.height = 8; sctx = see.getContext('2d');
+      seeT = document.createElement('span'); seeW.append(see, seeT);
+      const bars = document.createElement('div'); bars.className = 'dg-bars';
+      rows = [];
+      for (let d = 0; d < 10; d++) { const r = document.createElement('div'); r.className = 'dg-row'; r.innerHTML = `<span>${d}</span><i><s></s></i><b>—</b>`; bars.append(r); rows.push(r); }
+      side.append(seeW, bars); wrap.append(pad, side); stage.append(wrap);
+      pad.addEventListener('pointerdown', e => { e.preventDefault(); pad.setPointerCapture(e.pointerId); cur = [xy(e)]; strokes.push(cur); paint(); });
+      pad.addEventListener('pointermove', e => { if (!cur) return; cur.push(xy(e)); paint(); const now = performance.now(); if (now - tick > 90) { tick = now; run(); } });
+      const end = () => { if (cur) { cur = null; run(); } };
+      pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', end);
+      strokes = []; probs = null; ui(); paint(); show();
+    };
+    G.unmount = () => { stage.classList.remove('dg-mode'); cur = null; };
+    G.relabel = () => { ui(); paint(); show(); };
+  })(digit);
+
+  // 3. Corrida de modelos: três modelos aprendem com os mesmos dados e correm pelo acerto no teste.
+  const race = {
+    name: ['Corrida de modelos', 'Model race'],
+    cap: ['Três modelos aprendem com os mesmos dados, dez exemplos por rodada, e correm pelo acerto num conjunto de teste. Cada corrida sorteia um tipo de dado, então o favorito muda.', 'Three models learn from the same data, ten examples per round, and race for accuracy on a test set. Each race draws a new kind of data, so the favorite changes.']
+  };
+  (function (G) {
+    const RUN = [
+      { n: ['Regressão logística', 'Logistic regression'], s: ['Regressão', 'Regression'], c: '#8CC3FF' },
+      { n: ['Árvore de decisão', 'Decision tree'], s: ['Árvore', 'Tree'], c: '#4CC9A4' },
+      { n: ['Vizinhos mais próximos', 'Nearest neighbors'], s: ['Vizinhos', 'Neighbors'], c: '#F2705E' }
+    ];
+    const moons = () => { const c = Math.random() < 0.5 ? 0 : 1, a = Math.random() * Math.PI, x = c ? 1 - Math.cos(a) : Math.cos(a), y = c ? 0.5 - Math.sin(a) : Math.sin(a); return { x: (x + 1.2) / 3.4 + gauss() * 0.04, y: (y + 0.8) / 2.3 + gauss() * 0.04, c }; };
+    const circles = () => { const c = Math.random() < 0.5 ? 1 : 0, r = c ? 0.06 + Math.random() * 0.14 : 0.27 + Math.random() * 0.15, a = Math.random() * 2 * Math.PI; return { x: 0.5 + r * Math.cos(a) + gauss() * 0.03, y: 0.5 + r * Math.sin(a) + gauss() * 0.03, c }; };
+    const bands = () => { const x = Math.random(), y = Math.random(); return { x, y, c: x + y + gauss() * 0.12 > 1 ? 1 : 0 }; };
+    const checkers = () => { const x = Math.random(), y = Math.random(); let c = (x > 0.5) !== (y > 0.5) ? 1 : 0; if (Math.random() < 0.05) c = 1 - c; return { x, y, c }; };
+    const SETS = [{ n: ['luas', 'moons'], f: moons }, { n: ['círculos', 'circles'], f: circles }, { n: ['faixas', 'bands'], f: bands }, { n: ['xadrez', 'checkers'], f: checkers }];
+    const gini = q => 2 * q * (1 - q);
+    function fitLog(d) {
+      let w0 = 0, w1 = 0, w2 = 0;
+      for (let it = 0; it < 300; it++) {
+        let g0 = 0, g1 = 0, g2 = 0;
+        d.forEach(p => { const e = 1 / (1 + Math.exp(-(w0 + w1 * (p.x - 0.5) + w2 * (p.y - 0.5)))) - p.c; g0 += e; g1 += e * (p.x - 0.5); g2 += e * (p.y - 0.5); });
+        w0 -= 2 * g0 / d.length; w1 -= 8 * g1 / d.length; w2 -= 8 * g2 / d.length;
+      }
+      return p => (w0 + w1 * (p.x - 0.5) + w2 * (p.y - 0.5) > 0 ? 1 : 0);
+    }
+    function fitTree(d, depth = 0) {
+      const ones = d.reduce((s, p) => s + p.c, 0), maj = ones * 2 >= d.length ? 1 : 0;
+      if (depth >= 4 || d.length < 6 || ones === 0 || ones === d.length) return () => maj;
+      let best = null;
+      ['x', 'y'].forEach(f => {
+        const s = d.slice().sort((a, b) => a[f] - b[f]); let l1 = 0;
+        for (let i = 1; i < s.length; i++) {
+          l1 += s[i - 1].c;
+          if (s[i][f] === s[i - 1][f]) continue;
+          const g = i * gini(l1 / i) + (s.length - i) * gini((ones - l1) / (s.length - i));
+          if (!best || g < best.g) best = { g, f, t: (s[i][f] + s[i - 1][f]) / 2 };
+        }
+      });
+      if (!best) return () => maj;
+      const L = fitTree(d.filter(p => p[best.f] < best.t), depth + 1), Rt = fitTree(d.filter(p => p[best.f] >= best.t), depth + 1);
+      return p => (p[best.f] < best.t ? L(p) : Rt(p));
+    }
+    function fitKnn(d) {
+      const k = Math.min(5, d.length);
+      return p => { const n = d.map(q => [(q.x - p.x) ** 2 + (q.y - p.y) ** 2, q.c]).sort((a, b) => a[0] - b[0]); let s = 0; for (let i = 0; i < k; i++) s += n[i][1]; return s * 2 > k ? 1 : 0; };
+    }
+    const FIT = [fitLog, fitTree, fitKnn];
+    const LANE = [46, 100, 154], XS = 40, XE = 330, ROUNDS = 20;
+    let svg, set, train, test, round = 0, accs = [0.5, 0.5, 0.5], bet = -1, state = 'bet', timer = 0, runs = [];
+    const xOf = a => XS + Math.max(0, Math.min(1, (a - 0.5) / 0.5)) * (XE - XS);
+    function newRace() {
+      clearInterval(timer);
+      set = SETS[Math.floor(Math.random() * SETS.length)];
+      train = Array.from({ length: 200 }, set.f); test = Array.from({ length: 200 }, set.f);
+      round = 0; accs = [0.5, 0.5, 0.5]; state = 'bet';
+      draw(); ui();
+    }
+    function step() {
+      round++;
+      const d = train.slice(0, round * 10);
+      accs = FIT.map(f => { const m = f(d); return test.reduce((s, p) => s + (m(p) === p.c ? 1 : 0), 0) / test.length; });
+      if (round >= ROUNDS) { clearInterval(timer); state = 'done'; draw(); ui(); return; }
+      move(); info();
+    }
+    function start() {
+      state = 'run'; ui(); draw();
+      if (reduce) { while (state === 'run') step(); return; }
+      timer = setInterval(step, 320);
+    }
+    function move() {
+      runs.forEach((g, i) => { g.style.transform = `translate(${xOf(accs[i]).toFixed(1)}px, ${LANE[i] + 8}px)`; });
+      svg.querySelectorAll('.rc-pct').forEach((t, i) => { t.textContent = round ? pct(accs[i]) : ''; });
+      const r = svg.querySelector('.rc-round');
+      if (r) r.textContent = `${tr('rodada', 'round')} ${round} ${tr('de', 'of')} ${ROUNDS} · ${round * 10} ${tr('exemplos', 'examples')}`;
+    }
+    function draw() {
+      const best = Math.max(...accs), win = accs.map((a, i) => (a === best ? i : -1)).filter(i => i >= 0);
+      let h = `<text x="${XS}" y="16" font-size="10" fill="${MUTED}" font-family="JetBrains Mono, monospace">50%</text><text x="${XE}" y="16" text-anchor="middle" font-size="10" fill="${MUTED}" font-family="JetBrains Mono, monospace">100%</text>`;
+      h += `<line x1="${XE}" x2="${XE}" y1="22" y2="172" stroke="${INK}" stroke-width="2" stroke-dasharray="4 4"/>`;
+      RUN.forEach((r, i) => {
+        const y = LANE[i];
+        h += `<g class="rc-lane" data-i="${i}"><rect x="6" y="${y - 22}" width="388" height="46" rx="12" fill="${bet === i ? '#FFE9B8' : 'transparent'}"/>`;
+        h += `<text x="${XS}" y="${y - 5}" font-size="12" font-weight="700" fill="${INK}" font-family="Instrument Sans, sans-serif">${tr(...r.n)}${state === 'done' && win.includes(i) ? ' 🏆' : ''}</text>`;
+        h += `<line x1="${XS}" x2="${XE}" y1="${y + 8}" y2="${y + 8}" stroke="#D3DBF3" stroke-width="3" stroke-linecap="round"/>`;
+        h += `<text class="rc-pct" x="392" y="${y + 12}" text-anchor="end" font-size="12" font-weight="700" fill="${INK}" font-family="JetBrains Mono, monospace"></text></g>`;
+      });
+      RUN.forEach((r, i) => { h += `<g class="rc-run"><circle r="10" fill="${r.c}" stroke="${INK}" stroke-width="2"/><circle r="3" fill="#FFFFFF" stroke="${INK}" stroke-width="1.5"/></g>`; });
+      h += `<rect x="14" y="186" width="140" height="102" rx="12" fill="#EEF3FF" stroke="#D3DBF3" stroke-width="1.5"/>`;
+      test.forEach(p => { h += `<circle cx="${(20 + p.x * 128).toFixed(1)}" cy="${(192 + (1 - p.y) * 90).toFixed(1)}" r="2.3" fill="${p.c ? '#F2705E' : '#2D3FA8'}"/>`; });
+      h += `<text x="170" y="206" font-size="15" font-weight="800" fill="${INK}" font-family="Bricolage Grotesque, sans-serif">${tr('Dados', 'Data')}: ${tr(...set.n)}</text>`;
+      h += `<text class="rc-round" x="170" y="228" font-size="11" fill="${MUTED}" font-family="JetBrains Mono, monospace"></text>`;
+      let m1 = '', m2 = '';
+      if (state === 'bet') { m1 = bet < 0 ? tr('Toque num corredor para apostar', 'Tap a runner to place a bet') : `${tr('Sua aposta', 'Your bet')}: ${tr(...RUN[bet].s)}`; m2 = tr('e clique em Largar.', 'then click Start.'); }
+      else if (state === 'run') { m1 = bet < 0 ? tr('Sem aposta, só torcendo.', 'No bet, just cheering.') : `${tr('Sua aposta', 'Your bet')}: ${tr(...RUN[bet].s)}`; }
+      else { m1 = `${tr('Venceu', 'Winner')}: ${win.map(i => tr(...RUN[i].s)).join(' + ')} (${pct(best)})`; m2 = bet < 0 ? '' : win.includes(bet) ? tr('Você acertou!', 'You got it right!') : tr('Não foi dessa vez.', 'Not this time.'); }
+      h += `<text x="170" y="258" font-size="13" font-weight="700" fill="${INK}" font-family="Instrument Sans, sans-serif">${m1}</text>`;
+      h += `<text x="170" y="278" font-size="13" fill="${state === 'done' && bet >= 0 && win.includes(bet) ? '#1E8C6A' : MUTED}" font-weight="600" font-family="Instrument Sans, sans-serif">${m2}</text>`;
+      svg.innerHTML = h;
+      runs = [...svg.querySelectorAll('.rc-run')];
+      runs.forEach(g => { g.style.transition = 'none'; });
+      move();
+      requestAnimationFrame(() => runs.forEach(g => { g.style.transition = ''; }));
+      svg.querySelectorAll('.rc-lane').forEach(g => g.addEventListener('click', () => { if (state === 'bet') { bet = +g.dataset.i; draw(); ui(); } }));
+    }
+    function info() {
+      status(state === 'bet' ? tr('aposte e largue', 'place a bet and start') : `${tr('rodada', 'round')} <b>${round}</b>/${ROUNDS} · <b>${round * 10}</b> ${tr('exemplos', 'examples')}`);
+    }
+    function ui() {
+      if (state === 'bet') {
+        const bs = RUN.map((r, i) => { const b = btn(tr(...r.s), () => { bet = i; draw(); ui(); }); b.setAttribute('aria-pressed', String(bet === i)); return b; });
+        setCtrls(...bs, btn(tr('Largar', 'Start'), start, 'go'));
+      } else if (state === 'run') setCtrls();
+      else setCtrls(btn(tr('Nova corrida', 'New race'), () => { bet = -1; newRace(); }, 'go'));
+      info();
+    }
+    G.mount = () => { svg = makeSvg(); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', tr(...G.name)); stage.append(svg); bet = -1; newRace(); };
+    G.unmount = () => { clearInterval(timer); };
+    G.relabel = () => { draw(); ui(); };
+  })(race);
+
+  // 4. Moeda viciada: a cada jogada, a estatística bayesiana atualiza onde está a chance de cara.
+  const coin = {
+    name: ['Moeda viciada', 'Rigged coin'],
+    cap: ['Jogue a moeda e veja a curva bayesiana mostrar onde deve estar a chance de cara. Quando tiver certeza, diga se ela é honesta ou viciada.', 'Flip the coin and watch the Bayesian curve show where the chance of heads probably is. When you are sure, say whether it is fair or rigged.']
+  };
+  (function (G) {
+    let svg, p = 0.5, flips = [], verdict = null, hits = 0, games = 0, timer = 0;
+    const lf = n => { let s = 0; for (let i = 2; i <= n; i++) s += Math.log(i); return s; };
+    const heads = () => flips.filter(Boolean).length;
+    function pRigged() {
+      const n = flips.length, h = heads();
+      const l1 = lf(h) + lf(n - h) - lf(n + 1), l0 = n * Math.log(0.5);
+      return 1 / (1 + Math.exp(l0 - l1));
+    }
+    function dens(q) {
+      const n = flips.length, h = heads();
+      return Math.exp(lf(n + 1) - lf(h) - lf(n - h) + (h ? h * Math.log(q) : 0) + (n - h ? (n - h) * Math.log(1 - q) : 0));
+    }
+    function newCoin() { clearInterval(timer); p = Math.random() < 0.5 ? 0.5 : Math.random() < 0.5 ? 0.72 : 0.28; flips = []; verdict = null; draw(); ui(); }
+    function flip() { if (verdict) return; flips.push(Math.random() < p); draw(true); info(); }
+    function flipMany(n) {
+      if (verdict) return;
+      clearInterval(timer);
+      if (reduce) { for (let i = 0; i < n; i++) flips.push(Math.random() < p); draw(true); info(); return; }
+      let k = 0; timer = setInterval(() => { flip(); if (++k >= n) clearInterval(timer); }, 110);
+    }
+    function decide(rigged) {
+      clearInterval(timer);
+      verdict = rigged; games++;
+      if (rigged === (p !== 0.5)) hits++;
+      draw(); ui();
+    }
+    const X = q => 40 + q * 320, BASE = 276, H = 100;
+    function draw(anim) {
+      const n = flips.length, h = heads(), lastF = n ? flips[n - 1] : null;
+      let s = '';
+      s += `<g transform="translate(66 72)"><g class="cn-face${anim ? ' flip' : ''}"><circle r="40" fill="${lastF === null ? '#FFFFFF' : lastF ? '#F7B538' : '#8CC3FF'}" stroke="${INK}" stroke-width="2.5"/><circle r="31" fill="none" stroke="${INK}" stroke-width="1.5" stroke-dasharray="3 4"/><text y="6" text-anchor="middle" font-size="16" font-weight="800" fill="${INK}" font-family="Bricolage Grotesque, sans-serif">${lastF === null ? '?' : lastF ? tr('Cara', 'Heads') : tr('Coroa', 'Tails')}</text></g></g>`;
+      flips.slice(-36).forEach((f, i) => { s += `<circle cx="${132 + (i % 12) * 21}" cy="${40 + Math.floor(i / 12) * 21}" r="7.5" fill="${f ? '#F7B538' : '#8CC3FF'}" stroke="${INK}" stroke-width="1.5"/>`; });
+      if (!n) s += `<text x="132" y="45" font-size="12" fill="${MUTED}" font-family="Instrument Sans, sans-serif">${tr('As jogadas aparecem aqui.', 'Your flips show up here.')}</text>`;
+      s += `<text x="132" y="122" font-size="12" fill="${MUTED}" font-family="Instrument Sans, sans-serif"><tspan font-weight="700" fill="${INK}">${tr('Cara', 'Heads')} ${h}</tspan> · <tspan font-weight="700" fill="${INK}">${tr('Coroa', 'Tails')} ${n - h}</tspan></text>`;
+      let msg = `${tr('Chance de estar viciada', 'Chance it is rigged')}: ${pct(pRigged())}`, col = INK;
+      if (verdict !== null) {
+        const ok = verdict === (p !== 0.5);
+        msg = (p === 0.5 ? tr('Era honesta (50% de cara).', 'It was fair (50% heads).') : `${tr('Era viciada', 'It was rigged')}: ${pct(p)} ${tr('de cara', 'heads')}.`) + ' ' + (ok ? tr('Você acertou!', 'You got it!') : tr('Errou!', 'Wrong!'));
+        col = ok ? '#1E8C6A' : '#C2412F';
+      }
+      s += `<text x="132" y="146" font-size="13" font-weight="700" fill="${col}" font-family="Instrument Sans, sans-serif">${msg}</text>`;
+      const pts = []; let mx = 0;
+      for (let i = 0; i <= 100; i++) { const q = Math.min(0.999, Math.max(0.001, i / 100)), d = dens(q); mx = Math.max(mx, d); pts.push([X(i / 100), d]); }
+      const scale = H / Math.max(mx, 1.2);
+      const line = pts.map(([x, d]) => `${x.toFixed(1)},${(BASE - d * scale).toFixed(1)}`).join(' ');
+      s += `<polygon points="${X(0)},${BASE} ${line} ${X(1)},${BASE}" fill="#CFF3E7"/><polyline points="${line}" fill="none" stroke="${INK}" stroke-width="2" stroke-linejoin="round"/>`;
+      s += `<line x1="${X(0)}" x2="${X(1)}" y1="${BASE}" y2="${BASE}" stroke="${INK}" stroke-width="2"/>`;
+      s += `<line x1="${X(0.5)}" x2="${X(0.5)}" y1="${BASE - H - 8}" y2="${BASE}" stroke="${INK}" stroke-width="1.5" stroke-dasharray="4 4"/><text x="${X(0.5)}" y="${BASE - H - 12}" text-anchor="middle" font-size="10" fill="${MUTED}" font-family="Instrument Sans, sans-serif">${tr('honesta', 'fair')}</text>`;
+      if (verdict !== null) s += `<line x1="${X(p)}" x2="${X(p)}" y1="${BASE - H - 4}" y2="${BASE}" stroke="#F2705E" stroke-width="3"/><text x="${X(p)}" y="${BASE - H - 12}" dx="${p < 0.5 ? -6 : 6}" text-anchor="${p < 0.5 ? 'end' : 'start'}" font-size="10" font-weight="700" fill="#C2412F" font-family="Instrument Sans, sans-serif">${p === 0.5 ? '' : tr('verdade', 'truth')}</text>`;
+      [0, 0.5, 1].forEach(q => { s += `<text x="${X(q)}" y="${BASE + 15}" text-anchor="middle" font-size="10" fill="${MUTED}" font-family="JetBrains Mono, monospace">${fmt(q * 100)}%</text>`; });
+      s += `<text x="${X(0.75)}" y="${BASE + 15}" text-anchor="middle" font-size="10" fill="${MUTED}" font-family="Instrument Sans, sans-serif">${tr('chance de cara', 'chance of heads')}</text>`;
+      svg.innerHTML = s;
+    }
+    function info() { status(`<b>${flips.length}</b> ${tr('jogadas', 'flips')} · ${tr('placar', 'score')} <b>${hits}/${games}</b>`); }
+    function ui() {
+      if (verdict === null) setCtrls(btn(tr('Jogar', 'Flip'), flip, 'go'), btn(tr('Jogar 10', 'Flip 10'), () => flipMany(10)), btn(tr('É honesta', 'Fair'), () => decide(false)), btn(tr('É viciada', 'Rigged'), () => decide(true)));
+      else setCtrls(btn(tr('Nova moeda', 'New coin'), newCoin, 'go'));
+      info();
+    }
+    G.mount = () => { svg = makeSvg(); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', tr(...G.name)); stage.append(svg); newCoin(); };
+    G.unmount = () => { clearInterval(timer); };
+    G.relabel = () => { draw(); ui(); };
+  })(coin);
+
+  const GAMES = [galton, digit, race, coin];
+  let current = null;
+  function chrome() {
+    cap.textContent = tr(...current.cap);
+    stage.setAttribute('aria-label', tr(...current.name));
+    moreB.replaceChildren(...GAMES.filter(g => g !== current).map(g => btn(tr(...g.name), () => go(g))));
+  }
+  function go(g) {
+    if (current) current.unmount();
+    stage.replaceChildren();
+    current = g; chrome(); g.mount();
+  }
+  new MutationObserver(() => { chrome(); current.relabel(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  go(galton);
 })();
 
 // TCC: explorador de k e etapas do pipeline
