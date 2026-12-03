@@ -72,7 +72,14 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* TCC */
 .tcc { border: 2px solid var(--ink); border-radius: 32px; background: var(--paper); box-shadow: 0 8px 0 var(--ink); overflow: hidden; }
-.tcc-top { background: var(--indigo); color: #fff; padding: 44px 48px 36px; position: relative; display: flex; flex-direction: column; gap: 14px; }
+.tcc-top { background: var(--indigo); color: #fff; padding: 44px 48px 44px; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 32px; row-gap: 14px; align-items: start; }
+.tcc-top > * { grid-column: 1; }
+.tcc-top > .usp-box { grid-column: 2; grid-row: 2 / span 3; align-self: start; margin: 6px 20px 0 0; }
+.usp-box { position: relative; width: 236px; padding: 30px 32px; background: var(--paper); border: 2px solid var(--ink); border-radius: 24px; box-shadow: 0 6px 0 var(--ink); }
+.usp-box img { display: block; width: 100%; height: auto; }
+.usp-box .stamp { top: -20px; right: -26px; }
+.usp-box .tag-usp { position: absolute; left: 50%; bottom: -17px; transform: translateX(-50%); white-space: nowrap; font-family: var(--f-display); font-weight: 800; font-size: .95rem; color: var(--ink); background: var(--saffron); border: 2px solid var(--ink); border-radius: 999px; padding: 5px 16px; box-shadow: 0 3px 0 var(--ink); }
+@media (max-width: 760px) { .tcc-top { grid-template-columns: minmax(0, 1fr); } .tcc-top > .usp-box { grid-column: 1; grid-row: auto; order: -1; justify-self: start; width: 132px; padding: 16px 18px; margin: 4px 0 26px; } .usp-box .tag-usp { font-size: .8rem; padding: 3px 10px; } }
 .tcc-top h2 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.03em; max-width: 22ch; line-height: 1.05; }
 .tcc-eyebrow { font-size: .8rem; opacity: .85; }
 .tcc-lede { font-size: 1.1rem; max-width: 60ch; opacity: .92; }
@@ -132,7 +139,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .honest { max-width: 70ch; color: var(--muted); }
 .honest b { color: var(--ink); }
 @media (max-width: 900px) { .tcc-grid { grid-template-columns: 1fr; } .kx { border-right: 0; border-bottom: 2px solid var(--ink); } }
-@media (max-width: 620px) { .tcc-top { padding: 72px 22px 28px; } .kx, .tcc-side, .pipe, .tcc-foot { padding-inline: 20px; } .kcharts { grid-template-columns: 1fr; } .stamp { top: 18px; right: 20px; } }
+@media (max-width: 620px) { .tcc-top { padding: 36px 22px 28px; } .kx, .tcc-side, .pipe, .tcc-foot { padding-inline: 20px; } .kcharts { grid-template-columns: 1fr; } .stamp { top: 18px; right: 20px; } }
 
 /* botões */
 .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 14px; font-weight: 600; text-decoration: none; font-size: 1rem; border: 2px solid var(--ink); background: var(--paper); color: var(--ink); box-shadow: 0 3px 0 var(--ink); transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out), background-color 150ms ease; }
@@ -516,7 +523,6 @@ footer .wrap { padding-block: 0 32px; display: flex; justify-content: space-betw
   <div class="wrap">
     <div class="tcc">
       <div class="tcc-top">
-        <span class="stamp" aria-hidden="true">Aprovado</span>
         <span class="tcc-eyebrow mono">TCC · MBA em Data Science e Analytics · USP/Esalq · 2026</span>
         <h2>Otimização do portfólio de malhas sintéticas por clusterização não supervisionada</h2>
         <p class="tcc-lede">Uma indústria têxtil tinha 239 malhas e nenhum critério objetivo para dizer quais eram parecidas, quais se sobrepunham e onde faltava produto. Eu deixei os próprios dados técnicos mostrarem como o portfólio se organiza.</p>
@@ -526,6 +532,7 @@ footer .wrap { padding-block: 0 32px; display: flex; justify-content: space-betw
           <div><b>3</b><span>eixos técnicos</span></div>
           <div><b>k = 5</b><span>grupos escolhidos</span></div>
         </div>
+        <div class="usp-box"><span class="stamp" aria-hidden="true">Aprovado</span><img src="usp-brasao.webp" width="520" height="745" alt="Brasão da USP" decoding="async"><span class="tag-usp">USP · Esalq</span></div>
       </div>
 
       <div class="tcc-grid">
