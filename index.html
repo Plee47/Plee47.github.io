@@ -277,15 +277,15 @@ section { padding-block: 72px; }
 .tc h4 { font-family: var(--f-display); font-size: 1.2rem; font-weight: 800; letter-spacing: -.01em; line-height: 1.2; }
 .tc p { color: var(--muted); font-size: .93rem; }
 .tc a, .study a { font-weight: 600; font-size: .9rem; color: var(--indigo); text-underline-offset: 3px; justify-self: start; }
-.studies { list-style: none; padding: 0; margin: 0; border: 2px solid var(--ink); border-radius: 20px; background: var(--paper); overflow: hidden; }
-.study { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 20px; padding: 16px 20px; align-items: center; }
-.study + .study { border-top: 1.5px dashed #C9D2F0; }
-.study h4 { font-family: var(--f-display); font-size: 1.08rem; font-weight: 700; }
-.study p { grid-column: 1; color: var(--muted); font-size: .92rem; }
+.studies { list-style: none; padding: 0; margin: 0; border: 2px solid var(--ink); border-radius: 20px; background: var(--paper); overflow: hidden; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.study { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; align-items: baseline; gap: 6px 16px; padding: 18px 22px; }
+.study:nth-child(n+3) { border-top: 1.5px dashed #C9D2F0; }
+.study:nth-child(even) { border-left: 1.5px dashed #C9D2F0; }
+.study h4 { font-family: var(--f-display); font-size: 1.05rem; font-weight: 700; line-height: 1.3; margin: 0; }
+.study p { grid-column: 1 / -1; color: var(--muted); font-size: .9rem; line-height: 1.45; }
 .study a { grid-row: 1; grid-column: 2; }
-.study { align-items: baseline; }
-.study .stack { grid-column: 1; }
-@media (max-width: 760px) { .tcs { grid-template-columns: 1fr; } .study { grid-template-columns: 1fr; } .study a { grid-row: auto; grid-column: 1; } }
+.study .stack { grid-column: 1 / -1; margin-top: 2px; }
+@media (max-width: 760px) { .tcs { grid-template-columns: 1fr; } .studies { grid-template-columns: 1fr; } .study:nth-child(even) { border-left: 0; } .study:nth-child(n+2) { border-top: 1.5px dashed #C9D2F0; } }
 .metric { margin-top: 4px; border-radius: 16px; padding: 14px 16px; display: flex; flex-direction: column; gap: 2px; }
 .proj:nth-child(1) .metric { background: var(--saffron-soft); }
 .proj:nth-child(2) .metric { background: var(--mint-soft); }
