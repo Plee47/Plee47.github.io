@@ -386,6 +386,50 @@ section { padding-block: 72px; }
 .contact-card .knot { position: absolute; right: -40px; bottom: -40px; width: 300px; height: 300px; opacity: .9; }
 @media (max-width: 620px) { .contact-card { padding: 36px 24px; } .contact-card .knot { width: 180px; height: 180px; } }
 footer .wrap { padding-block: 0 32px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); }
+
+/* Movimento: entradas, rolagem, ilustrações vivas e inclinação 3D. Tudo some com "reduzir movimento". */
+.scroll-bar { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 30; background: var(--saffron); border-bottom: 1px solid var(--ink); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+.nav ul a.on { color: var(--ink); background: var(--paper); box-shadow: inset 0 0 0 2px var(--ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .rv { opacity: 0; transform: translateY(28px) scale(.98); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); transition-delay: var(--rd, 0ms); }
+  .rv.in { opacity: 1; transform: none; }
+  .hero h1 .w { display: inline-block; opacity: 0; transform: translateY(.45em) rotate(4deg); animation: mv-word 800ms var(--ease-out) forwards; animation-delay: var(--wd, 0ms); }
+  @keyframes mv-word { to { opacity: 1; transform: none; } }
+  .hero .mark.y { --c: var(--saffron); } .hero .mark.m { --c: var(--mint); }
+  .hero .mark.y, .hero .mark.m { background: linear-gradient(var(--c), var(--c)) no-repeat 0 0 / 0% 100%; animation: mv-mark 650ms var(--ease-out) forwards; animation-delay: var(--md, 600ms); }
+  @keyframes mv-mark { to { background-size: 100% 100%; } }
+  .hero .hello, .hero .lede, .hero .ctas, .hero .nb { opacity: 0; animation: mv-up 800ms var(--ease-out) forwards; }
+  .hero .hello { animation-delay: 0ms; } .hero .lede { animation-delay: 700ms; } .hero .ctas { animation-delay: 850ms; } .hero .nb { animation-name: mv-side; animation-delay: 300ms; }
+  @keyframes mv-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes mv-side { from { opacity: 0; transform: translateX(40px) rotate(2deg); } to { opacity: 1; transform: none; } }
+  .sticker { animation: mv-bob 3.4s ease-in-out infinite; }
+  .sticker.s2 { animation-delay: -1.1s; } .sticker.s3 { animation-delay: -2.2s; }
+  @keyframes mv-bob { 50% { translate: 0 -7px; } }
+  .proj:nth-child(1) .art svg > g:first-child { transform-box: fill-box; transform-origin: center; animation: mv-wobble 4.5s ease-in-out infinite; }
+  @keyframes mv-wobble { 0%, 100% { rotate: -7deg; } 50% { rotate: 7deg; } }
+  .proj:nth-child(2) .art path[stroke-dasharray] { animation: mv-dash 1.1s linear infinite; }
+  @keyframes mv-dash { to { stroke-dashoffset: -19; } }
+  .proj:nth-child(2) .art circle[fill="#F2705E"] { transform-box: fill-box; transform-origin: center; animation: mv-pulse 1.6s ease-in-out infinite; }
+  @keyframes mv-pulse { 50% { scale: 1.3; } }
+  .proj:nth-child(3) .art g[fill="#F7B538"] path { transform-box: fill-box; transform-origin: center; animation: mv-twinkle 2.6s ease-in-out infinite; }
+  .proj:nth-child(3) .art g[fill="#F7B538"] path + path { animation-delay: -1.3s; }
+  @keyframes mv-twinkle { 50% { scale: 1.3; rotate: 25deg; } }
+  .contact-card .knot { animation: mv-spin 40s linear infinite; }
+  @keyframes mv-spin { to { rotate: 360deg; } }
+  .stat b { display: inline-block; }
+  .stat.in b { animation: mv-pop 500ms var(--ease-out) both; animation-delay: var(--rd, 0ms); }
+  @keyframes mv-pop { from { scale: .6; } 60% { scale: 1.12; } }
+  .proj { transform-style: preserve-3d; will-change: transform; }
+  .proj.tilting { transition: transform 120ms linear, box-shadow 180ms var(--ease-out); }
+  .chip, .stack span, .tag, .pill { transition: transform 220ms var(--ease-out); }
+  .brand-mark { transition: transform 300ms var(--ease-out); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .chip:hover, .stack span:hover { transform: translateY(-3px) rotate(-3deg); }
+  .brand:hover .brand-mark { transform: rotate(-18deg) scale(1.1); }
+  .sticker:hover { animation-play-state: paused; scale: 1.08; }
+}
+@media (prefers-reduced-motion: reduce) { .scroll-bar { display: none; } }
 </style>
 </head>
 <body>
@@ -1290,5 +1334,81 @@ footer .wrap { padding-block: 0 32px; display: flex; justify-content: space-betw
 })();
 </script>
 
+
+<script>
+// Movimento: barra de rolagem, menu ativo, entradas ao rolar, contagem dos números e inclinação 3D.
+(function () {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const en = () => document.documentElement.lang === 'en';
+
+  // Barra de progresso da rolagem
+  const bar = document.createElement('div'); bar.className = 'scroll-bar'; document.body.append(bar);
+  const onScroll = () => { const h = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`; };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Menu marca a seção visível
+  const links = [...document.querySelectorAll('.nav ul a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  // a última seção cujo topo já passou do meio da tela é a ativa (funciona mesmo com seções muito altas)
+  const onNav = () => {
+    const mid = innerHeight * 0.45; let cur = null;
+    secs.forEach(s => { if (s.getBoundingClientRect().top <= mid) cur = s; });
+    links.forEach(a => a.classList.toggle('on', !!cur && a.getAttribute('href') === '#' + cur.id));
+  };
+  addEventListener('scroll', onNav, { passive: true }); onNav();
+
+  if (reduce) return;
+
+  // Título do topo: palavra por palavra, e as marcações "pintam" depois
+  const h1 = document.querySelector('.hero h1');
+  if (h1) {
+    let i = 0; const out = [];
+    [...h1.childNodes].forEach(n => {
+      if (n.nodeType === 3) n.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) { out.push(document.createTextNode(t)); return; } const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--wd', `${120 + i++ * 90}ms`); s.textContent = t; out.push(s); });
+      else { const s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--wd', `${120 + i * 90}ms`); n.style.setProperty('--md', `${420 + i++ * 90}ms`); s.append(n); out.push(s); }
+    });
+    h1.replaceChildren(...out);
+  }
+
+  // Entradas ao rolar, em sequência dentro de cada grupo
+  const sel = '.sec-head, .proj, .more-h, .more-p, .tc, .studies, .tcc, .about-main, .about-side, .job, .edu-card, .certs-wrap, .post, .skill, .contact-card, .stat, .more';
+  const items = [...document.querySelectorAll(sel)].filter(el => !el.closest('.rv') || el.classList.contains('stat'));
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    if (e.target.classList.contains('stat')) count(e.target.querySelector('b'));
+  }), { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  items.forEach(el => {
+    const sib = [...el.parentElement.children].filter(c => c.matches(sel));
+    el.style.setProperty('--rd', `${Math.min(5, sib.indexOf(el)) * 90}ms`);
+    el.classList.add('rv'); io.observe(el);
+  });
+
+  // Números do topo contam do zero
+  function count(b) {
+    if (!b || b.dataset.counted) return; b.dataset.counted = '1';
+    const m = b.textContent.match(/^([\d.,]+)(.*)$/); if (!m) return;
+    const target = parseInt(m[1].replace(/[.,]/g, ''), 10), suffix = m[2], t0 = performance.now(), D = 1300;
+    const step = now => {
+      const t = Math.min(1, (now - t0) / D), v = Math.round(target * (1 - Math.pow(1 - t, 3)));
+      b.textContent = v.toLocaleString(en() ? 'en-US' : 'pt-BR') + suffix;
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // Cartões de projeto inclinam seguindo o mouse
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    document.querySelectorAll('.proj').forEach(card => {
+      card.addEventListener('pointermove', e => {
+        const r = card.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        card.classList.add('tilting');
+        card.style.transform = `perspective(900px) rotateX(${(-y * 7).toFixed(2)}deg) rotateY(${(x * 9).toFixed(2)}deg) translateY(-4px)`;
+      });
+      card.addEventListener('pointerleave', () => { card.classList.remove('tilting'); card.style.transform = ''; });
+    });
+  }
+})();
+</script>
 </body>
 </html>
