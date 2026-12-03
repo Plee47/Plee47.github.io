@@ -101,7 +101,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .kchart { width: 100%; height: auto; display: block; overflow: visible; }
 .kp { cursor: pointer; }
 .kp .kline { stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 3 4; opacity: 0; transition: opacity 150ms ease; }
-.kp .kval { font: 700 11px var(--f-mono); fill: var(--ink); opacity: 0; transition: opacity 150ms ease; }
+.kp .kval { font: 700 12px var(--f-mono); fill: var(--ink); opacity: 0; transition: opacity 150ms ease; paint-order: stroke; stroke: #EEF3FF; stroke-width: 6px; stroke-linejoin: round; }
 .kp circle { transition: r 180ms var(--ease-out); }
 .kp.on .kline, .kp.on .kval { opacity: 1; }
 .kp.on circle { r: 8; fill: var(--saffron); }
